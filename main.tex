@@ -1,0 +1,2732 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Qian Peng and Peiwei Wu},
+  pdftitle={Exterior Squares and Rank-Two Bundles on Projective Four-Space and Five-Space}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\whS}{\widetilde S}
+\newcommand{\HH}[1]{H^{#1}_*}
+\newcommand{\extp}{\bigwedge}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\ch}{ch}
+\DeclareMathOperator{\reg}{reg}
+\DeclareMathOperator{\Hilb}{Hilb}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\ann}{ann}
+\DeclareMathOperator{\Gr}{Gr}
+\title{Exterior Squares and Rank-Two Bundles on Projective Four-Space and Five-Space}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For a rank-two bundle on projective four-space we express the length of the
+symmetric square of its first cohomology module in terms of its second
+cohomology module. A graded refinement detects the alternating part of
+self-Tor. We use it to prove that a rank-two bundle on projective five-space
+splits if all linear forms annihilate its second cohomology module.
+We also determine the shape of the monad when the second cohomology on
+four-space is free over a homogeneous Artinian complete intersection.
+Neither the resulting bundles nor their finite pullbacks extend to
+five-space. This includes pullbacks of the Horrocks--Mumford bundle
+of every polarization degree. We give a classification-free proof of
+the stable small-Chern-class exclusions and prove a lower bound of seven
+for the regularity of any normalized nonsplit bundle on five-space.
+The ground field is algebraically closed of characteristic zero.
+\end{abstract}
+
+\section{Introduction and main theorems}
+
+What can the multiplication maps in just one intermediate cohomology
+module tell us about splitting? On a hyperplane of projective five-space,
+the second cohomology of a rank-two bundle pairs with itself. Its
+multiplication maps are self-adjoint for an alternating form. The
+submodule coming from the ambient bundle is Lagrangian, but the extension
+by its dual need not split as a module. We study that extension using
+the exterior square of a monad. The determinant has no intermediate
+cohomology, so two different calculations of the exterior square impose
+an equality of lengths as well as constraints in individual degrees.
+
+We work over an algebraically closed field \(k\) of characteristic zero.
+All bundles are algebraic. Over \(\mathbb C\) the conclusions also hold
+for holomorphic bundles by GAGA. Put
+\[
+ H=\PP^4\subset X=\PP^5,\qquad
+ S=k[x_0,\ldots,x_4],\qquad \whS=k[x_0,\ldots,x_5].
+\]
+For a varying hyperplane \(H_x=(x=0)\), identify \(S\) with
+\(\whS/(x)\) after a linear change of coordinates. Write \(\mm\) for
+the irrelevant ideal of the ring in use. For a bundle \(D\) set
+\(\HH iD=\bigoplus_{t\in\ZZ}H^i(D(t))\). Our standing notation is
+\[
+ M=\HH1F,\qquad L=\HH2F,\qquad W=\Sym^2_S M
+ \quad(F\text{ on }H),\qquad N=\HH2E\quad(E\text{ on }X).
+\]
+We specify when \(F=E|_H\). Length \(\ell\) is total \(k\)-dimension
+for finite length graded modules. Tensor operations on modules are
+over the coordinate ring unless a subscript indicates otherwise.
+For a graded module \(D\), \(D(a)_t=D_{t+a}\) and
+\((D^\vee)_t=\Hom_k(D_{-t},k)\). Thus \(S(-u)\) has generator degree
+\(u\). For bundles the superscript \(\vee\) means the bundle dual.
+We write \(c=c_1,\ b=c_2\) for the coefficients in the hyperplane
+class and its square. Normalization means twisting to \(c=0\) or \(-1\).
+A split bundle is a sum of line bundles.
+
+\begin{mainthm}[The four-space identity]\label{thm:identity}
+For every rank-two \(F\) on \(H\),
+\begin{align}
+ \ell W&=7\ell L+\ell\extp^2_S L,\label{eq:length}\\
+ \big(\Tor_1^S(L,L)^-\big)^\vee(5+2c)&\lhook\joinrel\longrightarrow W .
+ \label{eq:torinj}
+\end{align}
+The minus sign denotes signed interchange of resolutions.
+Either \(M=0\) or \(L=0\) implies splitting. If \(L\ne0\) has first
+and last degrees \(l,h\), then
+\[
+ H^0(F(t))=0\quad(t\le l+2),\qquad
+ l+2\le u\le h+2
+\]
+for every minimal generator degree \(u\) of \(M\).
+The lengths \(4,6\) are impossible for \(L\), and
+\(\mm^2 L=0\) implies \(\ell L\le22\).
+\end{mainthm}
+
+\begin{mainthm}[Splitting and restriction]\label{thm:split}
+A rank-two bundle \(E\) on \(X\) splits if \(\mm N=0\).
+For a nonsplit bundle one has
+\[
+ \ell N\ge5,\qquad \ell(N/xN)\ge4
+ \quad\text{for every }0\ne x\in\whS_1 .
+\]
+No such quotient is a shift of a cyclic Artinian complete intersection
+over \(\whS/(x)\), in any equation degrees.
+For every linear flag \(Y\simeq\PP^3\subset H\subset X\),
+\(L=\HH2(E|_H)\) needs at least four generators over \(k[y]\), where
+\(y\) cuts out \(Y\) on \(H\), and \(\ell\HH1(E|_Y)\ge5\).
+\end{mainthm}
+
+There is no condition on \(\HH1E\), stability, regularity or the
+dimension of \(N\) in the splitting criterion. In particular the
+criterion applies if \(N\) is supported in one degree. If just one
+linear form generates the radical of \(N\) by multiplication, the
+following list gives necessary conditions. It makes no existence claim.
+
+\begin{mainthm}[Generator degrees]\label{thm:gens}
+Assume \(E\) is normalized and nonsplit, and \(\mm N=xN\) for some
+\(0\ne x\in\whS_1\). Set \(p=\ell(N/xN)\). Then \(4\le p\le11\),
+and the multiset of minimal generator degrees of \(N\) has one of the
+following forms.
+\begin{enumerate}
+\item All generators have degree \(-2\), \(c=0\), and the possibilities are
+\[
+\begin{array}{cccc}
+ b&p&\dim N_{-1}\text{ at least}&\ell N\\ \midrule
+ 8&6&4&10\text{ to }27\\
+ 11&11&11&22\text{ to }77
+\end{array}
+\]
+\item There are two degrees \(d<e\) with \(d+e=-4-c,\ e-d\ge2\).
+Their multiplicities in either order are \((2,2),(2,3),(3,3)\) or
+\((3,4)\). If \(a\) generators have degree \(d\), then
+\(\ell N\le p(p+3)/2+a(e-d)\).
+\end{enumerate}
+\end{mainthm}
+
+Over \(\mathbb C\), Switzer's topological divisibility condition
+\(24\mid b^2(b+1)\) for rank-two bundles on \(\PP^5_{\mathbb C}\) with
+\(c=0\) \cite{Swi} excludes \(b=11\) as well as \(b=3\). Thus over
+\(\mathbb C\) the single-degree row leaves only \((b,p)=(8,6)\) and one
+has \(p\le7\); the entry \((11,11)\) is retained in Theorem~\ref{thm:gens}
+as the purely algebraic Hirzebruch--Riemann--Roch survivor over an
+arbitrary algebraically closed field of characteristic zero.
+
+\begin{mainthm}[Complete intersections and finite pullbacks]\label{thm:ci}
+Let \(F\) have rank two on \(H\), and suppose
+\[
+ L=\bigoplus_{\nu=1}^m D(-g_\nu),\qquad
+ D=S/(f_0,\ldots,f_4),\qquad m>0,
+\]
+where the \(f_i\) form a homogeneous regular sequence of positive
+degrees. Then \(m=2,\ g_1=g_2\), and all five degrees coincide.
+Up to twist, \(F\) is the pullback by \([f_0:\cdots:f_4]\) of the
+cohomology of a monad
+\begin{equation}\label{eq:pure}
+ 5\OO(-1)\longrightarrow 2\Omega^2_H(2)\longrightarrow5\OO .
+\end{equation}
+For every finite self-map \(f\) of \(H\) and every integer \(a\),
+\((f^*F)(a)\) does not extend to a vector bundle on \(X\).
+This applies in particular when \(L\) is nonzero in exactly one
+twist, including the Horrocks--Mumford bundle.
+\end{mainthm}
+
+The hypothesis concerns a single algebra \(D\). The shifts are arbitrary,
+and we do not assume that the maps are monomial. The polarization degree
+\(d\) of a finite self-map is defined by \(f^*\OO(1)=\OO(d)\).
+Its degree as a finite map is \(d^4\).
+
+\begin{mainthm}[Chern classes and regularity]\label{thm:bounds}
+For a normalized nonsplit rank-two bundle \(E\) on \(X\) the following
+bounds hold. Stability means slope stability with respect to \(\OO(1)\).
+\[
+\begin{array}{c|cc|cc}
+ &\multicolumn{2}{c|}{E\text{ stable}}&
+   \multicolumn{2}{c}{\text{arbitrary }E}\\
+ c& b&\ell\HH2(E|_H)\ (E|_H\text{ stable})&\reg E&\reg(E|_H)\\
+ \midrule
+ 0&\ge8&\ge12&\ge7&\ge6\\
+ -1&\ge6&\ge6&\ge7&\ge5
+\end{array}
+\]
+The regularity bounds apply to every hyperplane. Notice also that
+Theorem~\ref{thm:split} together with the restriction sequence yields
+\(\ell\HH2(E|_H)\ge2\ell(N/xN)\ge8\) on every hyperplane without any
+stability hypothesis, strengthening the odd-case stability entry \(6\)
+above. If \(E\) is nonstable
+then \(\reg E\ge11\) and \(\reg(E|_H)\ge9\) for every \(H\).
+The zero scheme of a section of \(E(-s)\) for maximal \(s\ge0\) has
+degree at least five and has a generically nonreduced component.
+\end{mainthm}
+
+\subsection{Relation to earlier work}
+Hartshorne's conjecture on rank two in \cite[Conjecture 6.3]{Har74}
+concerns \(n\ge7\). His problem list \cite{Har79} discusses the
+existence question in lower dimensions as well. We study the stronger
+splitting question starting in dimension five. In dimension four the
+bundle of Horrocks and Mumford \cite{HM} gives a nonsplit example.
+The characteristic-zero assumption matters here. Mohan Kumar,
+Peterson and Rao \cite{KPR02} construct nonsplit rank-two bundles
+on five-space in characteristic two.
+
+Horrocks' criterion \cite{Hor} tests all intermediate cohomology.
+The syzygy theorem of Evans and Griffith \cite{EG} gives splitting
+in rank \(r<n\) from vanishing in degrees \(1,\ldots,r-1\).
+Chang \cite{Chang} studied codimension-two Buchsbaum subvarieties.
+For rank two and \(n\ge4\), Mohan Kumar and Rao \cite{KR} obtain
+splitting under annihilation of \(\HH1\) by the linear forms (and of
+\(\HH1\) by \(\mm^2\) for \(n\ge5\)).
+The middle-vanishing theorem of Mohan Kumar, Peterson and Rao
+\cite[Theorem 1]{KPR03} already gives the rank-two splitting
+conclusion on four- and five-space when \(\HH2=0\), using duality
+on five-space; it covers in particular the known corollary for monads
+of line bundles (compare also Fl{\o}ystad \cite{Flo} for linear monads),
+for which we include a direct proof below. Their second theorem
+\cite[Theorem 2]{KPR03} classifies the case \(\mm L=0\) on \(\PP^4\),
+giving \(\ell L\in\{0,2\}\) and identifying the nonzero one-twist case
+with the Horrocks--Mumford bundle up to twist and coordinates. By
+contrast, the hypothesis \(\mm N=0\) on \(\PP^5\) guarantees only
+\(\mm^2 L=0\) on a hyperplane, which is the gap bridged by
+Theorems~\ref{thm:identity} and~\ref{thm:split}. For presentation and
+monad methods on projective spaces see Rao \cite{Rao84} and Decker
+\cite{D90}. Malaspina and Rao \cite{MR} use exterior powers of minimal
+monads to study isolated cohomology in higher dimensions (starting in
+dimension \(n\ge8\) for second cohomology). The issue in
+Theorem~\ref{thm:split} is the possible presence of a nonzero \(\HH2\)
+with trivial linear action on \(\PP^5\), with \(\HH1\) unrestricted.
+
+For restriction and spectrum methods see Barth and Elencwajg
+\cite{BE}, Hartshorne \cite{Har78}, Ballico and Chiantini \cite{BC83}
+and Okonek, Schneider and Spindler \cite{OSS}. The three-space case
+\((0,3)\) has its own moduli theory \cite{ES}. On four-space Decker
+studied the moduli problem for \((-1,4)\) \cite{D84,D86} and the
+relation between monads and cohomology modules \cite{D90}, including
+pullbacks by five forms of common degree. Decker and Schreyer studied
+uniqueness \cite{DS86} and finite pullbacks \cite{DS87}. Hulek
+\cite[Theorems 6 and 7]{Hul} records the projective uniqueness result,
+the exclusion by Decker of stable bundles of class \((-1,4)\) on
+five-space, and the proof of that exclusion by Ellingsrud and
+Str{\o}mme using uniqueness. Thus both the stable numerical inequalities
+\(b\ge8\) (\(c=0\)) and \(b\ge6\) (\(c=-1\)) and the nonextension of the
+original Horrocks--Mumford bundle are classical. Here we give a direct
+proof of the small-class exclusions independent of the \((-1,4)\)
+classification, prove the arbitrary-degree complete-intersection
+converse in Theorem~\ref{thm:ci}, and derive an obstruction for
+arbitrary finite pullbacks by identifying all negative deformation
+directions on infinitesimal neighborhoods. The degree estimates of
+Holme and Schneider \cite{HS} concern codimension-two subvarieties in
+dimension at least six, while low-degree nonreduced zero schemes and
+multisecant bounds have classical precedents in Ran \cite{Ran},
+Manolache \cite{Man}, Ellia and Franco \cite{EF02}, and Ellia, Franco
+and Gruson \cite{EFG08}. A regular section of \(E(t)\) has zero-scheme
+degree \(b+ct+t^2\), which depends on the twist; we obtain no
+stability-free lower bound on \(b\). Finally, the Hirzebruch--Riemann--Roch
+index periods in Section~\ref{sec:prelim} give a self-contained
+algebraic verification of classical Schwarzenberger conditions
+\cite{Schw,Tho,Sch79,OSS}; topological realizability on complex
+five-space imposes Switzer's further constraint \cite{Swi} noted after
+Theorem~\ref{thm:gens}.
+
+\subsection{Plan of proof}
+Section~\ref{sec:prelim} gives the index conditions. In
+Section~\ref{sec:ext} we compute the exterior square first for the
+middle bundle of a monad, then for the whole monad. Equality in
+\eqref{eq:torinj} for two copies of a complete intersection leads
+to two distinct pair-sum identities in Section~\ref{sec:ci}.
+Section~\ref{sec:formal} passes from the resulting monad to a global
+obstruction to extension. Sections~\ref{sec:short} and \ref{sec:gaps}
+use the signed Koszul complex and variation of the hyperplane to
+prove the splitting criterion. Sections~\ref{sec:stable} and
+\ref{sec:reg} treat stability and regularity. The unrestricted
+splitting question on \(\PP^5\), and hence the assertion for all
+\(n\ge5\), remains open.
+
+\section{Preliminaries and Schwarzenberger conditions}\label{sec:prelim}
+
+\subsection{Cohomology and duality}
+We recall the elementary calculations behind the sign and grading
+conventions. On \(\PP^n\) use the standard affine cover. Its
+\v Cech complex computes cohomology since all intersections are affine
+and the augmented covering resolution is contractible on stalks by
+inserting a chart through the point. In the line bundle complex a
+Laurent monomial of total degree \(t\) occurs on the intersections
+containing all its negative indices. A nonempty proper set of negative
+indices gives a contractible summand by insertion of an outside index.
+The empty set gives constants on a simplex, and the full set gives
+only a top term. Thus for the coordinate ring \(R\) the only groups
+are \(R_t\) in degree zero and \(R_{-n-1-t}^\vee\) in degree \(n\).
+The top functional reads the coefficient of \((x_0\cdots x_n)^{-1}\).
+In particular \(\chi(\OO(t))=\binom{t+n}{n}\), with polynomial
+binomials for every integer \(t\). Every line bundle is a twist,
+since prime divisors are hypersurfaces by factoriality.
+
+A bundle admits a presentation by sums of twists. Clear denominators
+on the other charts to extend finitely many local generators after
+multiplication by powers of the chart coordinate, and repeat for the
+locally free kernel. Resolve the graded cokernel of the presenting
+matrix by lifting homogeneous bases modulo \(\mm\) at each step.
+The coordinate Koszul complex resolves \(k\) by induction on the
+regular sequence of variables. Computing Tor with \(k\) by either
+resolution thus stops the minimal resolution by step \(n+1\), since
+its differentials vanish after tensoring with \(k\). Sheafification
+gives a finite line resolution. The line calculation along it shows
+that high twists have no higher cohomology and their sections agree
+with the presenting module in high degrees. Low twists have no
+sections by embedding the bundle into a sum of lines using its dual.
+Consequently the full section module is finite over \(R\) and
+sheafifies to the original bundle.
+
+Cup product and evaluation give perfect pairings
+\[
+ H^i(D(t))^\vee=H^{n-i}(D^\vee(-n-1-t)).
+\]
+Indeed on ordered intersections the product uses the initial and
+final strings of indices with one common index. The boundary is a
+derivation with sign \((-1)^i\), so the pairing is compatible up to
+sign with connecting maps. Perfectness follows from the top functional
+for lines and the five lemma along a resolution. The two orders of
+the cup product differ on cohomology by the sign \((-1)^{ij}\) and
+interchange of factors. To see the homotopy, compare the simplex
+diagonal with its signed flip. They agree on vertices. On each face
+their difference less the homotopy on its boundary is a cycle in the
+tensor of the two face complexes, hence bounds in positive degree by
+contraction to a vertex. Induction gives the homotopy. Duality also
+shows that the intermediate modules have finite length.
+
+In rank two the determinant identifies \(F^\vee=F(-c)\).
+In dimension four the resulting perfect form on \(L\) pairs degrees
+summing to
+\begin{equation}\label{eq:reflection}
+ \kappa=-5-c,\qquad l+h=\kappa\quad(L\ne0).
+\end{equation}
+It is alternating since the cup sign in degree two is positive and
+the determinant is alternating. It is balanced,
+\(\langle xu,v\rangle=\langle u,xv\rangle\), by associativity.
+Every cyclic span is isotropic, since
+\(\langle fu,gu\rangle=\langle u,fgu\rangle=-\langle fgu,u\rangle\).
+
+If a bundle on \(\PP^n\), \(n\ge3\), splits on one hyperplane,
+multiplication by its equation surjects on \(\HH1\) upstairs.
+Finite length gives vanishing. The splitting sections lift, and
+their determinant is a constant nonzero on the hyperplane, proving
+splitting upstairs. In particular any of our splitting tests can be
+applied on one linear five-plane in higher dimension. The restriction
+sequence also involves \(\HH3\), so a condition on the ambient
+\(\HH2\) alone need not pass to that five-plane by this argument.
+
+\subsection{Formal roots and indices}
+Use \(\xi\) for the hyperplane class, \(\xi^{n+1}=0\), and let
+\(\alpha+\beta=c,\ \alpha\beta=b\). The power sums satisfy
+\[
+ p_0=2,\quad p_1=c,\quad p_j=cp_{j-1}-bp_{j-2},\qquad
+ \ch D=\sum_{j=0}^n p_j\xi^j/j!=e^{\alpha\xi}+e^{\beta\xi}.
+\]
+For an alternating line resolution with signed multiplicities \(a_i\)
+of \(\OO(i)\), take the logarithm of
+\(\prod_i(1+i\xi)^{a_i}=1+c\xi+b\xi^2\) to obtain these moments.
+One can see the rank truncation directly. The operation
+\(\lambda_t(D)=\sum_j[\extp^jD]t^j\) is multiplicative in exact
+sequences by the filtration counting subbundle factors. Divide by
+\((1+t)^{\rk D}\) and substitute \(t=v/(1-v)\). Each line contributes
+\(1+v(e^{i\xi}-1)\) to the character. The coefficient of \(v^j\xi^j\)
+is the \(j\)-th Chern coefficient, and the original expression is a
+polynomial in \(v\) of degree at most the rank. The character on
+virtual sums of lines is well defined since comparing coefficients
+of their Euler polynomials recovers successive moments. Tensoring
+resolutions proves multiplicativity. Twisting by \(a\) sends the
+Chern pair to \((c+2a,b+ac+a^2)\).
+
+The Todd polynomial \(T_n=(\xi/(1-e^{-\xi}))^{n+1}\) satisfies
+\([\,\xi^n\,]e^{t\xi}T_n=\binom{t+n}{n}\). In the residue of
+\(e^{t\xi}\,d\xi/(1-e^{-\xi})^{n+1}\) substitute \(v=1-e^{-\xi}\)
+to obtain \([v^n](1-v)^{-t-1}\). This change of variable follows
+on powers by differentiating, with residue one for the logarithmic
+derivative. In ascending order the coefficients are
+\[
+\begin{array}{c|l}
+4&1,5/2,35/12,25/12,1\\
+5&1,3,17/4,15/4,137/60,1\\
+6&1,7/2,35/6,49/8,203/45,49/20,1\\
+7&1,4,23/3,28/3,967/120,469/90,363/140,1 .
+\end{array}
+\]
+Additivity now proves the projective Hirzebruch--Riemann--Roch
+formula here. In particular
+\begin{align}
+ P_n(t;c,b)&=\chi(D(t))=\binom{t+n+\alpha}{n}+\binom{t+n+\beta}{n},
+ \label{eq:rr}\\
+ \chi((\Sym^mD)(t))&=\sum_{i=0}^m\binom{t+n+i\alpha+(m-i)\beta}{n}.
+ \label{eq:symrr}
+\end{align}
+For the latter formula the kernel of multiplication from
+\(D\otimes\Sym^{m-1}D\) is \(\det D\otimes\Sym^{m-2}D\) for \(m\ge2\).
+The map sends \((a\wedge b)w\) to \(a\otimes bw-b\otimes aw\),
+as is checked on binary monomials. The recurrence gives the formula.
+The trace-free endomorphisms have roots \(0,\pm(\alpha-\beta)\),
+so \(c_2=4b-c^2,\ c_1=c_3=0\). On the two off-diagonal units
+and the diagonal difference the trace form is perfect and the bracket
+identifies their exterior square with the same rank-three bundle.
+
+For \(x=t+3+c/2,\ \Delta=c^2/4-b\), expanding
+\(y(y^2-1)(y^2-4)\) at \(x\pm\sqrt{\Delta}\) gives
+\[
+ P_5(t)=\frac{x^5+(10\Delta-5)x^3+
+                   (5\Delta^2-15\Delta+4)x}{60}.
+\]
+We suppress \(c,b\) when fixed. Other evaluations used below are
+\begin{equation}\label{eq:p4}
+\begin{array}{c|ccc}
+ c&12P_4(-2)&12P_4(-1)&12P_4(0)\\\midrule
+ 0&b(b+1)&b(b-11)&b^2-35b+24\\
+ -1&b(b+2)&b(b-4)&b^2-22b+12 .
+\end{array}
+\end{equation}
+
+\begin{prop}\label{prop:periods}
+The exact integrality conditions on \(P_n\) have the following least
+periods and residues, for integers \(b\) of either sign.
+\[
+\begin{array}{ccr|l}
+ n&c&\text{period}& b\text{ modulo the period}\\\midrule
+ 4,5&0&12&0,3,8,11\\
+ 4,5&-1&6&0,4\\
+ 6,7&0&360&
+ \begin{aligned}[t]
+ &0,20,36,44,56,71,80,95,104,116,119,135,\\
+ &140,144,164,176,180,191,200,215,216,224,236,239,\\
+ &260,279,284,296,311,320,324,335,344,351,356,359
+ \end{aligned}\\
+ 6,7&-1&90&0,18,24,30,34,48,54,60,70,78,84,88
+\end{array}
+\]
+In particular the least positive admissible \(b\) in dimensions six
+and seven is \(20\) or \(18\), respectively for \(c=0\) or \(-1\).
+In any dimension, imposing integrality in every twist after symmetric,
+exterior, tensor, dual or Adams operations gives no further condition.
+\end{prop}
+\begin{proof}
+The backward difference of \(P_n\) is \(P_{n-1}\).
+Successive differences at zero show that the tests through dimension
+five are integrality of the entries in the corresponding column
+\[
+\begin{array}{c|cc}
+ j&P_j(0;0,b)&P_j(0;-1,b)\\\midrule
+ 0&2&2\\
+ 1&2&1\\
+ 2&2-b&1-b\\
+ 3&2-2b&1-3b/2\\
+ 4&2+b(b-35)/12&1+b(b-22)/12\\
+ 5&2+b(b-15)/4&1+5b(b-10)/24 .
+\end{array}
+\]
+Indeed \(n+1\) consecutive integral values suffice by the difference
+recursion in both directions. For \(c=0\) the test in dimension four
+is \(12\mid b(b+1)\), which implies the fifth. For \(c=-1\) we need
+\(b\) even and \(3\mid b(b+2)\). For even \(b\), both \(b(b+2)\)
+and \(b(b-10)\) are divisible by eight, so the fifth adds nothing.
+
+More generally put \(w=e^\xi-1\) and \(a_j=\binom\alpha j+\binom\beta j\).
+Vandermonde's formula gives
+\[
+ P_n(t)=\sum_{j=0}^n a_j\binom{t+n}{n-j}.
+\]
+Forward differences at \(-n\) recover the \(a_j\). Thus integrality
+is equivalent to membership of \(\ch D\) in
+\(\ZZ[w]/(w^{n+1})\), or representation by a virtual integral sum
+of lines. Equivalently the indices of \(\OO(-i)\), \(0\le i\le n\),
+at \(0,\ldots,n\) form a unit triangular matrix. The symmetric
+recurrence above uses only this ring and the unit \((1+w)^c\).
+Adams operations substitute \((1+w)^m-1\) for \(w\), including the
+dual for \(m=-1\). For a virtual sum with integral multiplicities
+one may multiply or invert the exterior factors \(1+ze^{i\xi}\)
+and symmetric factors \((1-ze^{i\xi})^{-1}\) as formal series.
+Their logarithms use the characters at \(m\xi\) in degree \(m\),
+with coefficient \((-1)^{m-1}/m\) or \(1/m\), respectively. Hence
+they agree with the formal-root operations, including under iteration.
+The exterior Euler sequences below include tensors with differential
+forms in this assertion.
+
+Here is the remaining finite arithmetic in detail. Reduce
+\(\prod_{i=0}^{j-1}(X-i)=u+vX\) modulo \(X^2-cX+b\) and take
+the trace \(2u+cv\). The resulting \(j!a_j\) are
+\[
+\begin{array}{c|rr}
+ j&c=0&c=-1\\\midrule
+ 2&-2b&2-2b\\
+ 3&6b&9b-6\\
+ 4&2b^2-22b&2b^2-44b+24\\
+ 5&100b-20b^2&-25b^2+250b-120\\
+ 6&-2b^3+170b^2-548b&-2b^3+254b^2-1644b+720\\
+ 7&42b^3-1470b^2+3528b&49b^3-2548b^2+12348b-5040 .
+\end{array}
+\]
+For reproducibility, for \(0\le b<n!\) initialize \((u,v)=(1,0)\).
+For \(i=0,\ldots,n-1\) replace this pair simultaneously by
+\((-iu-bv,u+(c-i)v)\) and discard \(b\) if
+\((i+1)!\nmid2u+cv\) after the update. The integer numerators give
+period \(n!\). For each divisor \(q\) of \(n!\) in increasing order
+compare the retained indicator at every \(b\) with that at
+\(b\bmod q\). The first equality throughout gives the periods and
+the retained entries below \(q\) give the displayed lists. This tests
+minimality since the least period divides every period by Euclidean
+division. These are index conditions only.
+\end{proof}
+
+\subsection{Exterior Euler sequences}\label{sub:euler}
+On \(\PP(V)\) parametrizing lines, with \(\dim V=n+1\), put
+\(U_p=\Omega^p(p)\). The Euler sequence identifies \(U_p\) with
+the \(p\)-th wedge of the annihilator of the tautological line.
+Its resolution to the right has terms
+\(\extp^{p-i}V^\vee\otimes\OO(i)\), \(0\le i\le p\), with
+contraction by the coordinate vector. Local splitting proves exactness.
+For \(\Omega^p(j)\) the only nonzero groups are
+\begin{equation}\label{eq:bott}
+\begin{array}{c|c|c}
+ \text{condition}&\text{degree}&\text{dimension}\\\midrule
+ j>p&0&\binom{j-1}p\binom{j+n-p}{n-p}\\
+ j=0&p&1\\
+ j<p-n&n&\binom{-j-1}{n-p}\binom{-j+p}p .
+\end{array}
+\end{equation}
+For \(j\ge0\) the terms have no higher cohomology and the sections
+are a Koszul strand, exact apart from the left kernel and the residue
+field when \(j=0\). For \(j>p\) its alternating sum is
+\(\sum_{i=0}^p(-1)^i\binom{n+1}{p-i}\binom{j-p+i+n}n\).
+Pascal's rule, or induction by subtracting the kernel for \(p-1\)
+from \(\binom{n+1}p\binom{j-p+n}n\), gives the first entry.
+Duality with \(\Omega^{n-p}(-j)\) gives the last.
+On \(H\), set \(B_0=U_2\). It has rank six and only one
+intermediate group, \(H^2(B_0(-2))=k\). Wedge product is symmetric
+and gives \(B_0^\vee=B_0(1)\) after fixing a volume form.
+
+For \(0\le q\le p\le n\),
+\begin{equation}\label{eq:hom}
+ \Hom(U_p,U_q)=\extp^{p-q}V
+\end{equation}
+by contraction, with composition given by exterior product in the
+corresponding order. Indeed the dual resolution has acyclic negative
+lines \(\OO(-i)\), \(1\le i\le p\). A map to
+\(\extp^qV^\vee\otimes\OO\) therefore comes from a unique constant
+linear map on \(\extp^pV^\vee\). On a decomposable input its output
+must belong to the exterior power of the span of the input covectors,
+by testing all vectors in their common kernel. Fix an ordered set
+\(J\) of \(p-q\) indices. The coefficient of \(e_K^\vee\) in the
+image of \(e_J^\vee\wedge e_K^\vee\) is independent of the disjoint
+\(q\)-set \(K\). Replace one covector of \(K\) by its sum with an
+unused one. The span condition equates both coefficients with the
+wedge order preserved, and single replacements connect the choices.
+These coefficients are precisely the components of the contracting
+multivector. This also gives \(\End(U_p)=k\) on global maps.
+
+\section{The exterior square on four-space}\label{sec:ext}
+
+\subsection{The monad}
+Let \(u_1,\ldots,u_r\) be the degrees of minimal homogeneous generators
+of \(M\), and put \(C=\bigoplus_i\OO(-u_i)\), \(A=C^\vee(c)\).
+Represent these classes by the extension
+\[
+ 0\longrightarrow F\longrightarrow P\longrightarrow C\longrightarrow0 .
+\]
+Indeed \(\Ext^1(\OO(-u_i),F)=H^1(F(u_i))\), and one can glue local
+direct sums with the representing cocycles in the upper right block.
+The connecting map gives \(\HH1 P=0\). Dualizing and twisting by
+\(c\) gives an extension \(0\to A\to K\to F\to0\). It is the
+restriction of a unique class in \(\Ext^1(P,A)\) since
+\(\Ext^i(C,A)=0\) for \(i=1,2\). Its middle term \(B\) gives a monad
+\begin{equation}\label{eq:monad}
+ A\xrightarrow{\alpha}B\xrightarrow{\beta}C,\qquad
+ K=\ker\beta,\quad B/A=P,\quad K/A=F.
+\end{equation}
+It is locally split at the ends. The sequences give
+\[
+ \rk B=2+2r,\qquad \HH1B=\HH3B=0,\qquad
+ \HH2B=L=\HH2K,\qquad \HH2(B^\vee)=L(-c).
+\]
+For the third-cohomology vanishing, the dual sequences kill
+\(\HH1(B^\vee)\) using the generators of
+\(\HH1(F^\vee)=M(-c)\). The image of \(\HH0 B\to\HH0 C\) is the
+relation module of \(M\), since sections of \(P\) lift to \(B\).
+Minimality forces every entry from a line summand of \(B\) into
+\(C\) to lie in \(\mm\), and dually the same holds from \(A\) to
+such a summand.
+
+We will also use the alternating lift of determinant duality.
+Given an isomorphism on cohomology bundles, the right extensions
+of two minimal monads can be matched by changing minimal generators.
+A graded lift of the change of basis modulo \(\mm\) is invertible,
+being triangular in the degree ordering with invertible diagonal
+blocks. Match the left extensions in the same way by duality.
+The two Ext vanishings just used identify the class over \(P\)
+after these changes, giving an isomorphism of monads. The induced
+map on \(K\) need only agree on \(A\) and \(F\) with the chosen
+extension map. Apply this to the determinant identification with
+the twisted dual monad, whose arrows are ordinary transposes in
+reverse order. Subtract the twisted transpose of the chain map and
+divide by two. The resulting alternating map \(B\to B^\vee(c)\)
+induces the original determinant identification on \(F\), hence an
+isomorphism on \(\HH2 B\). It makes \(\alpha(A)\) isotropic because
+the pairing with \(\alpha\) factors through \(\beta\).
+
+\subsection{The middle term as a syzygy}
+We use the column filtration of a complex of sheaves resolved by
+\v Cech cochains. With horizontal differential plus
+\((-1)^p\) times the vertical differential in column \(p\), taking
+vertical cohomology gives the rows and their induced horizontal maps.
+A later differential of order \(a\) has bidegree \((a,1-a)\)
+because it uses \(a\) horizontal steps and \(a-1\) intervening vertical
+primitives. The indeterminacy consists of the earlier images, by
+successive lifting modulo higher columns. The bounded filtration
+converges to the associated graded of total cohomology.
+
+\begin{lemma}\label{lem:syz}
+If \(D\) on \(H\) satisfies \(\HH1D=\HH3D=0\), it has a sequence
+\begin{equation}\label{eq:syz}
+ 0\longrightarrow D\longrightarrow F_2\longrightarrow F_1
+ \longrightarrow F_0\longrightarrow0
+\end{equation}
+with split \(F_i\). On sections the last three terms begin the
+minimal resolution of \(\HH2D\), allowing extra zero columns at
+\(F_2\). Thus \(D\) is the sheaf of the third syzygy plus line
+summands. If \(\HH2D\ne0\) begins at \(l\), sections of the syzygy
+start no earlier than \(l+3\).
+\end{lemma}
+\begin{proof}
+Let \(j\le5\) be the length of the minimal resolution of
+\(\HH0(D^\vee)\). In the sheafified resolution, with columns
+\(-j,\ldots,0\), the rows are zero and four. If \(j\ge3\), the
+kernel on top cohomology at the last free term is nonzero in some
+twist, since the transpose on sections has nonzero cokernel by
+minimality. The only possible higher differential moves five columns
+to the right. The section row has homology only in column zero, where
+the edge map is already the defining isomorphism onto sections.
+Thus no class can be lost there. For \(j=5\) the kernel would
+survive in negative total degree, for \(j=4\) it would contribute
+extra sections and for \(j=3\) it would survive in
+\(\HH1(D^\vee)=0\). Hence \(j\le2\).
+
+Dualize this resolution to get \eqref{eq:syz}. Breaking it at the
+middle image and using \(\HH1D=0\) gives exactness on sections at
+\(F_1\) and cokernel \(\HH2D\) at \(F_0\). There is no redundancy
+at \(F_0,F_1\) since the matrices have entries in \(\mm\). Select
+columns of \(F_2\) giving a minimal basis of the kernel on sections
+and subtract homogeneous combinations of them from each remaining
+column. These zero columns split off lines in \(D\). Each minimal
+step raises the least possible degree by one, proving the assertion.
+If \(\HH2D=0\), only line summands remain.
+\end{proof}
+
+\subsection{The exterior square of the middle term}
+One must retain the final cokernel on sections even though the
+sheaf complex is exact there. Use \(z\) for the Hilbert variable,
+write \(\bar a=a(z^{-1})\), and put
+\[
+ Q=(1-z)^5,\qquad
+ \lambda(a)=\tfrac12(a(z)^2-a(z^2)).
+\]
+A split term has character
+\(\sum z^u\) over its summands \(\OO(-u)\). In \eqref{eq:syz}
+for \(B\) write \(a=f_2-f_1+f_0\) for the alternating character.
+Let \(m=\Hilb L,\ q=\Hilb(\extp^2_S L),\ J=\extp^2 B\).
+Write \(H_i(D)=\Hilb(\HH iD)\) and
+\(\sigma_D=H_1(D)-H_2(D)+H_3(D)\).
+
+On tensor complexes we use
+\[
+ d(v\otimes w)=dv\otimes w+(-1)^i v\otimes dw,\qquad
+ \tau(v\otimes w)=(-1)^{ij}w\otimes v
+\]
+in complex degrees \(i,j\), independently of the internal grading.
+In the tensor square of \(F_2,F_1,F_0\) in columns \(0,1,2\),
+the negative eigenspace has terms
+\[
+ \extp^2F_2,\quad F_2\otimes F_1,\quad
+ (F_2\otimes F_0)\oplus\Sym^2F_1,\quad F_1\otimes F_0,\quad
+ \extp^2F_0 .
+\]
+Locally the original complex is \(B\) plus contractible pairs.
+Projecting by \((1-\tau)/2\) therefore gives a resolution of \(J\)
+to the right. Its alternating character is \(\lambda(a)\) by expansion.
+On sections the final cokernel is \(\extp^2_S L\), and the first
+four cohomologies are \(\HH iJ\), \(0\le i\le3\), by the two-row
+calculation. At column three this is also \(\Tor_1^S(L,L)^-\),
+since the last three positions are precisely total resolution degrees
+two, one and zero, and the extra zero columns do not change boundaries.
+The displacement by two in each factor preserves the interchange sign.
+Thus
+\begin{equation}\label{eq:J}
+ H_0(J)=\lambda(a)/Q+\sigma_J-q .
+\end{equation}
+
+For a virtual line representative \(d\) of a bundle \(D\) with
+\(H_0(D)=d/Q+e\), where \(e\) is Laurent polynomial, we have
+\begin{equation}\label{eq:dualseries}
+ H_0(D^\vee)=\bar d/Q+z^{-5}\overline{(\sigma_D-e)}.
+\end{equation}
+In fact the Euler function at \(t\) is the coefficient of \(d/Q\)
+at \(t\) plus that of \(\bar d/Q\) at \(-5-t\), expanding each at
+zero. This follows for lines and then by additivity. Changing \(d\)
+by a multiple of \(Q\) does not alter the sum since
+\(\bar Q=-z^{-5}Q\). Compare with \(H_0(D)-\sigma_D+H_4(D)\)
+coefficient by coefficient and use duality. In particular
+\[
+ H_0(J^\vee)=\overline{\lambda(a)}/Q+z^{-5}\bar q .
+\]
+For \(B\), sections of \eqref{eq:syz} give \(H_0(B)=a/Q-m\).
+Since \(\sigma_B=-m\), we have \(H_0(B^\vee)=\bar a/Q\).
+If \(a'\) is the alternating character for \(B^\vee\) and
+\(q'=\Hilb(\extp^2_S(L(-c)))\), this gives
+\[
+ a'=\bar a+Qz^c m,\qquad \bar a'=a-Qm
+\]
+by \eqref{eq:reflection}. Reversing the roles of \(B,B^\vee\)
+in the calculation for \(J^\vee\) yields
+\(H_0(J)=\lambda(a-Qm)/Q+z^{-5}\bar q'\). Comparing with
+\eqref{eq:J} and using \(Q(z^2)/Q(z)=(1+z)^5\) gives
+\[
+ \sigma_J=q+z^{-5}\bar q'
+ +\tfrac12\big((1+z)^5m(z^2)-(2a-Qm)m\big).
+\]
+All terms are Laurent polynomials. With \(s=\ell L\) this implies
+\begin{equation}\label{eq:middlelength}
+ \sigma_J(1)=2\ell\extp^2_S L+(16-\rk B)s .
+\end{equation}
+
+\subsection{The determinant complex}
+Apply the same negative projector to \eqref{eq:monad} in columns
+\(-1,0,1\). The result represents \(\det F\) in degree zero and has
+terms
+\begin{equation}\label{eq:detcomplex}
+ \Sym^2 A,\quad A\otimes B,\quad J\oplus(A\otimes C),\quad
+ B\otimes C,\quad\Sym^2 C .
+\end{equation}
+Put \(V_J=\HH1J\). The second row is
+\begin{equation}\label{eq:secondrow}
+ T=\HH2(A\otimes B)\xrightarrow{\rho} U=\HH2J
+ \xrightarrow{\pi} R=\HH2(B\otimes C).
+\end{equation}
+Up to overall signs the relevant maps send \(a\otimes b\) to
+\(\alpha(a)\wedge b\) and \(b\wedge b'\) to
+\(b\otimes\beta(b')-b'\otimes\beta(b)\). The split term \(A\otimes C\)
+has no intermediate cohomology. Rows one and three have only their
+central entry. The last section cokernel is \(W\), since the relations
+of \(M\) multiplied by \(\HH0 C\) present its symmetric square.
+
+No higher differential enters or leaves the center of row two.
+Total degree two vanishes, giving exactness at \(U\).
+The only possible higher differential out of \(V_J\) goes two columns
+right to \(W\), with no incoming differential to \(V_J\), so it
+is injective. The next possible input to the corner \(W/V_J\)
+comes from \(\ker\rho\), moving three columns right. This kernel
+has no higher input and its two-column target is zero. The four-column
+source for the corner is \(H^3_*(\Sym^2 A)=0\). Vanishing in total
+degrees one and two therefore makes the third differential an
+isomorphism onto \(W/V_J\). We have proved
+\begin{equation}\label{eq:WV}
+ 0\longrightarrow V_J\longrightarrow W\longrightarrow\ker\rho
+ \longrightarrow0,\qquad
+ V_J\simeq\big(\Tor_1^S(L,L)^-\big)^\vee(5+2c).
+\end{equation}
+The last identification follows by applying the column-three
+calculation to \(B^\vee\), using the two shifts \(-c\) and Serre
+duality. Applying the determinant calculation to the dual monad
+reverses and dualizes \eqref{eq:secondrow} up to twists. Its first
+row has length \(\ell\HH3J\), and its corner has length \(\ell W\).
+Since \(\ell T=\ell R=rs\) and the two ranks sum to \(\ell U\),
+addition gives
+\[
+ 2\ell W=\sigma_J(1)+2rs=2\ell\extp^2_S L+14s
+\]
+by \eqref{eq:middlelength}. This proves \eqref{eq:length} and
+\eqref{eq:torinj}. A nonzero finite graded module has nonzero
+symmetric square modulo \(\mm\). Thus \(M=0\) and \(L=0\) are
+equivalent. In that event \(A=C=0\) and Lemma~\ref{lem:syz}
+splits \(B=F\).
+
+\subsection{The grading and the first sections}
+The diagonal Koszul complex computes self-Tor on
+\begin{equation}\label{eq:diag}
+ L\otimes_k L\otimes_k\extp^i k^5,\qquad
+ \partial=\sum_j (X_j\otimes1-1\otimes X_j)\iota_j ,
+\end{equation}
+where \(X_j\) is multiplication by \(x_j\), and \(\iota_j\) deletes
+the corresponding exterior letter with its ordered sign. Each letter
+has internal degree one. The differences of the two sets of variables
+are coordinates after a linear change over \(S\otimes_k S\).
+Tensor the Koszul resolution of the diagonal with the external
+product of two resolutions of \(L\) and compute homology in either
+order. The signed interchange on the external product corresponds
+to interchanging the two module factors and negating each exterior
+letter on the diagonal resolution. Thus the coefficient spaces of
+the negative sector in degrees \(0,1,2\) are
+\(\extp^2_k L,\Sym^2_k L,\extp^2_k L\), respectively.
+
+Assume \(L\ne0\). The term in degree one and \eqref{eq:reflection}
+place \(V_J\) in \([2l+4,2h+4]\). For the extreme generator degrees
+\(u\le v\) of \(M\), \(W/\mm W\) contains degrees \(2u,2v\).
+Since \(T=\bigoplus_i L(c+u_i)\), \eqref{eq:WV} implies
+\[
+ 2u\ge\min(2l+4,l-c-v),\qquad
+ 2v\le\max(2h+4,h-c-u).
+\]
+Write \(u=l+2-a,\ v=h+2+b'\). If \(a>0\) then
+\(b'\ge2a-1>0\), whence \(2b'\le a-1\), impossible. Now \(a\le0\)
+also forces \(b'\le0\).
+
+If \(\OO(-j)\) is a line summand of \(B\) with \(j\le l+2\),
+its map to \(C\) is zero by the bound and minimality. Wedging it
+with the complement gives a summand \(L(-j)\) of \(U\) killed by
+\(\pi\), since the other output involves only lines. The projection
+of \(\im\rho\) there is in \(\mm L(-j)\) by minimality of the
+component of \(\alpha\) into that line and the vanishing of its own
+second cohomology. This contradicts exactness at \(U\).
+Lemma~\ref{lem:syz} now implies that \(B\) has no sections in twists
+\(t\le l+2\). Sections of \(F\subset P\) lift to \(B\), proving
+the claimed vanishing. We record also the degree-wise inequality
+\begin{equation}\label{eq:genbound}
+ \#\{i\le j:u_i+u_j=t\}
+ \le h^1(J(t))+h^2((A\otimes K)(t)).
+\end{equation}
+Indeed its left side is \(\dim(W/\mm W)_t\), and \eqref{eq:WV}
+bounds \(\dim W_t\) by the right side since \(\HH2K=\HH2B\).
+
+\begin{cor}\label{cor:splitmiddle}
+The locally free rank-two cohomology of a three-term monad of split
+bundles on \(H\) or \(X\) splits.
+\end{cor}
+\begin{proof}
+Breaking at the kernel of the right arrow gives vanishing of the
+second module by line cohomology. On \(H\) the identity applies
+directly. On \(X\) restrict the locally split sequences to \(H\)
+and lift the splitting.
+\end{proof}
+
+\begin{remark}
+On the punctured affine cone the preimages of the projective charts
+trivialize the projection with fiber \(\mathbb G_m\). Laurent
+expansion gives the direct sum of the projective complexes over all
+twists. In six variables the fifth cohomology thus includes the top
+groups in arbitrarily negative twists. Also the image of
+\(\extp^2_{\whS}\HH0 E\to\whS(c)\) agrees with the determinant off
+the vertex, and its double dual is \(\whS(c)\), since regularity off
+the vertex rules out poles along every prime divisor. Passage to
+that double dual would discard information of precisely the kind
+retained by the final section cokernel in \eqref{eq:J}.
+\end{remark}
+
+\section{Rigidity over a complete intersection}\label{sec:ci}
+
+In this section \(D=S/I,\ I=(f_0,\ldots,f_4)\) is as in
+Theorem~\ref{thm:ci}. Put \(d_i=\deg f_i,\ e=\sum_i d_i\),
+\(P_f=\bigoplus_i S(-d_i)\) with basis \(\epsilon_i\), and
+\(L=\bigoplus_{\nu=1}^m D(-g_\nu)\).
+The first row of the determinant calculation controls pair sums
+with repetition. The second row controls sums without repetition.
+Even together these allow a nonconstant arithmetic progression,
+so we will also keep the coefficients of the monad maps.
+
+\subsection{Length and the inclusive pair sums}
+Koszul exactness for the regular sequence follows by adjoining one
+equation at a time. It gives
+\[
+ \Hilb D=\prod_{i=0}^4(1+z+\cdots+z^{d_i-1}),\qquad
+ \ell D=\prod_i d_i .
+\]
+The socle is one-dimensional in degree \(e-5\). Indeed the top Tor
+with \(k\) detects the socle shifted by five on the coordinate
+resolution and has a single generator of degree \(e\) on the equation
+resolution. Evaluation of a product in the socle degree is perfect
+since every nonzero ideal meets the socle by taking a last nonzero
+product with \(\mm\). In particular \(D^\vee\simeq D(e-5)\).
+
+In the tensor of two equation resolutions, replace the second set
+of Koszul generators by their differences with the first. The latter
+differences form a closed exterior factor. Interchange negates them
+in degree one, giving \(\Tor_1^S(D,D)=D\otimes_S P_f\) with sign
+minus. Consequently the negative part for \(L\) uses the symmetric
+pairs of copies. By \eqref{eq:length} and \eqref{eq:torinj},
+\[
+ 5\binom{m+1}2\ell D\le\ell W
+   =\left(7m+\binom m2\right)\ell D .
+\]
+Thus \(m\le2\), and \(m=1\) would make \(L\) cyclic and isotropic.
+For \(m=2\) there is equality, so \(W=V_J\) is free of rank fifteen
+over \(D\). In particular \(\binom{r+1}2=15\), hence \(r=5\).
+Ordering \(g_1\le g_2\), the first and last degrees give
+\begin{equation}\label{eq:sumg}
+ g_1+g_2=-c-e .
+\end{equation}
+The Tor generators have degrees \(g_i+g_j+d_a\), \(i\le j\).
+Duality negates the top degrees, and the shift in \eqref{eq:torinj}
+subtracts \(5+2c\). Reflecting each \(g_i\) about their mean by
+\eqref{eq:sumg} gives the multiset identity
+\begin{equation}\label{eq:inclusive}
+ \{u_i+u_j:1\le i\le j\le5\}
+ =
+ \{g_i+g_j+e-d_a:1\le i\le j\le2,\ 0\le a\le4\}.
+\end{equation}
+
+Let \(\mathcal P_f\) be the sheaf of \(P_f\) and write
+\[
+ 0\to B_f\to\extp^2\mathcal P_f
+    \xrightarrow{\iota_f}\mathcal P_f\xrightarrow{\iota_f}\OO\to0 .
+\]
+Here \(B_f=\extp^2\ker(\mathcal P_f\to\OO)\) has rank six,
+\(c_1(B_f)=-3e\), and \(B_f^\vee=B_f(e)\) by the symmetric wedge
+pairing. Its only intermediate module is \(\HH2B_f=D\).
+By Lemma~\ref{lem:syz}, the two copies already use all twelve ranks,
+so
+\begin{equation}\label{eq:two}
+ B=B_f(-g_1)\oplus B_f(-g_2).
+\end{equation}
+More generally a module consisting of copies of \(k\) in degrees
+\(-2-v_i\) gives \(\bigoplus_i B_0(v_i)\) plus lines by the same
+lemma, since the coordinate \(B_f\) is \(B_0(-2)\).
+
+\subsection{The other pair sums}
+Put \(Z=\HH0 B_f=\im(\extp^3P_f\to\extp^2P_f)\) and
+\(U_f=\HH2(B_f\otimes B_f)\). We claim
+\begin{align}
+ \HH1(B_f\otimes B_f)&=D\otimes_S\extp^4P_f,\label{eq:Kosone}\\
+ 0\to D\otimes_S\extp^3P_f&\longrightarrow U_f
+       \longrightarrow D\otimes_S\extp^2P_f\to0,\label{eq:Kostwo}\\
+ IU_f=\ann_{U_f}I&=D\otimes_S\extp^3P_f .\label{eq:Kosact}
+\end{align}
+Resolve the second factor by the three terms above. The middle
+homology on sections is \(\Tor_1^S(D,Z)\), since these are the last
+three Koszul terms tensored with \(Z\). The truncated resolution of
+\(Z\) ends in \(\extp^4P_f\to\extp^3P_f\). Tensoring with \(D\)
+kills the differentials, proving \eqref{eq:Kosone}. In total degree
+two the last section cokernel is \(Z/IZ=D\otimes_S\extp^3P_f\).
+The first column of row two contributes \(D\otimes_S\extp^2P_f\)
+since the equations kill \(D\). Row one is zero and there are no
+later differentials, giving \eqref{eq:Kostwo}.
+
+To identify multiplication, factor \(f_i\) on \(B_f\) through its
+inclusion in \(\extp^2\mathcal P_f\), wedge with \(\epsilon_i\),
+and contract by \(f\) back to \(B_f\), with the degree shifts
+understood. This works since \(\iota_f(\epsilon_i\wedge v)=f_i v\)
+on the kernel. The first map on cohomology is projection to the
+right term of \eqref{eq:Kostwo}. The last sends a triple to its
+Koszul generator in \(Z/IZ\), by resolving the other factor.
+To check that both descriptions use the same submodule, in the
+tensor of the two three-term complexes let a triple \(p\) have
+shuffles \(\Delta_{1,2}p,\Delta_{2,1}p\) into exterior degrees
+\((1,2),(2,1)\), with the usual shuffle signs. The differential of
+their difference has zero mixed component and the two terms
+\(1\otimes\iota_f p-\iota_f p\otimes1\). Indeed deleting the
+singleton produces the outside terms and each ordered pair of
+remaining indices occurs twice with opposite signs in the middle.
+Thus interchange fixes this copy of the triples. Multiplication by
+the equations induces the five wedge maps on the right quotient
+into the left submodule. They have zero joint kernel, by choosing
+a letter outside each pair, and their images span all triples.
+This proves \eqref{eq:Kosact}.
+
+The cross term of \(\extp^2B\) in \eqref{eq:two} contributes
+\(U'=U_f(-g_1-g_2)\) of length \(20\ell D\) to \(U\).
+Since \(T,R\) each have length \(10\ell D\), exactness at \(U\)
+forces \(U=U'\) and makes \eqref{eq:secondrow} short exact.
+Equivalently, before fixing the number of copies, \(m\) copies
+and \(j\) extra lines give
+\(20\binom m2+mj\le 2rm\), \(2r=6m+j-2\), which again gives
+\(m\le2\). As \(IT=IR=0\), \eqref{eq:Kosact} forces
+\(\rho(T)=IU'=\ann_{U'} I\). Comparing the generator degrees of \(T\),
+namely \(g_i-c-u_j\), with those of the triples, namely
+\(g_1+g_2+e-d_a-d_b\), gives
+\begin{equation}\label{eq:strict}
+ \{u_j-g_i:1\le j\le5,\ 1\le i\le2\}
+   =\{d_a+d_b:0\le a<b\le4\}.
+\end{equation}
+There is more information in this isomorphism. Each column of
+\(\alpha\) consists of two sections represented by triples.
+On a generator from one summand of \(B\), the cross projection
+of \(\rho\) uses the section from the other, with the exterior sign.
+The section map just computed therefore shows that the ten constant
+triples form a basis of \(\extp^3 k^5\) after reduction modulo \(\mm\).
+
+\subsection{Numerical solutions}
+Let \(\delta=(g_2-g_1)/2\), and use bars for arithmetic means here.
+By \eqref{eq:strict}, \(\bar u=\bar g+2\bar d\). Set
+\(x_i=u_i-\bar u,\ y_i=d_i-\bar d,\ X_j=\sum x_i^j,\ Y_j=\sum y_i^j\).
+The two identities read
+\[
+ \{x_j\pm\delta\}=\{y_i+y_j:i<j\},\qquad
+ \{x_i+x_j:i\le j\}=\{-y_i-2\delta,-y_i,-y_i+2\delta\}_i .
+\]
+For the inclusive and strict lists the moment of order \(j\) is
+\(\tfrac12(\sum_{h=0}^j\binom jh Z_hZ_{j-h}\ \pm 2^j Z_j)\)
+with \(Z_0=5\). Using the vanishing of the first moments and then
+of the third gives successively
+\begin{align*}
+ 2X_2+10\delta^2&=3Y_2,&7X_2&=3Y_2+40\delta^2,\\
+ 2X_3&=Y_3,&9X_3&=-3Y_3,\\
+ 2X_4+12\delta^2 X_2+10\delta^4&=-3Y_4+3Y_2^2,&
+ 13X_4+3X_2^2&=3Y_4+48\delta^2Y_2+160\delta^4,\\
+ 2X_5&=-11Y_5,&21X_5&=-3Y_5 .
+\end{align*}
+The determinants are \(15,15,-45,-225\), and both moment lists
+in orders two through five are \((10\delta^2,0,34\delta^4,0)\).
+Newton's identities give the common polynomial
+\(t(t^2-\delta^2)(t^2-4\delta^2)\). Both centered lists are therefore
+\(\{-2\delta,-\delta,0,\delta,2\delta\}\).
+
+\subsection{Constant coefficients of the alternating form}
+Assume \(\delta>0\). We explain why higher-degree terms in the
+monad cannot change the equations for the constant triples.
+For any \(B'\) with \(\HH1B'=0\), the sequence defining \(B_f\)
+induces a surjection
+\[
+ \Hom(B_f,B')\longrightarrow\{v\in H^2(B'):Iv=0\}
+\]
+with kernel the maps extending over \(\extp^2\mathcal P_f\).
+Indeed put \(K_f=\ker(\mathcal P_f\to\OO)\).
+Applying \(\Hom(-,B')\) identifies \(\Ext^1(K_f,B')\) with the
+indicated kernel in \(H^2(B')\), since
+\(\Ext^1(\mathcal P_f,B')=0\). The other short sequence gives
+the surjection onto this Ext group since
+\(\Ext^1(\extp^2\mathcal P_f,B')=0\). The connecting maps send a
+morphism to the image of the Koszul generator. Hence a morphism
+\(B_f\to B_f(t)\) is multiplication by a representative of an
+element of \(D_t\) up to a map through the inclusion. This argument
+also shows that no line splits off \(B_f\). Every map to a line
+extends over the inclusion, in which all sections have coefficients
+in \(I\), so a retraction onto a line is impossible.
+
+By \eqref{eq:sumg} the twisted dual interchanges the two summands
+of \eqref{eq:two}. In the alternating lift of determinant duality
+only the cross entries can have constant multipliers, since the
+diagonal shifts are \(\pm2\delta\). The cross scalar is nonzero
+by the isomorphism on \(L/\mm L\), and the two signs are opposite.
+For triples \(p,q\), the symmetric wedge of their Koszul sections is
+\(\iota_f(p\wedge\iota_f q)\). Its coefficient under
+\(\det K_f=\extp^5\mathcal P_f\) is \(p\wedge\iota_f q\), linear
+in \(f\). Thus positive-degree multipliers and nonconstant triple
+coefficients vanish in \(I/\mm I\). A map through the inclusion
+contributes in \(I^2\), since the inclusion has coefficients in \(I\)
+on sections and the resulting sections again pair into \(I\).
+
+Identify each constant triple with a complementary bivector by a
+volume form, using complementary exterior signs and the dual basis.
+The coefficients of \(p\wedge\iota_f q\) are then those of the wedge
+of the corresponding bivectors under the volume identification.
+On basis triples a nonzero term requires intersection in just the
+deleted index, and moving it first in the second triple gives the
+same sign as ordering the complementary pairs followed by that
+index with their two complementary signs. Since Koszul relations
+have positive-degree entries, the \(f_i\) are independent in
+\(I/\mm I\). Isotropy of the columns now gives, for their pairs
+of bivectors \(a_i,b_i\),
+\begin{equation}\label{eq:altcolumns}
+ a_i\wedge b_j=b_i\wedge a_j .
+\end{equation}
+The ten bivectors form a basis. A first-component constant triple
+in column \(j\) has weight \(-c-u_j-g_1=e+g_2-u_j\).
+Thus the complementary pairs have weights \(u_j-g_2\) and \(u_j-g_1\)
+in the two components.
+
+Order both progressions increasingly from 0 to 4 and denote
+\(e_i\wedge e_j\) by \(ij\). Its weight is
+\(2\bar d+(i+j-4)\delta\). Rescale the four columns with a
+one-dimensional entry, which must be nonzero. The weights give
+\[
+ \begin{array}{c|cc}
+ j&a_j&b_j\\\midrule
+ 0&01&A\,03+B\,12\\
+ 1&02&E\,04+F\,13\\
+ 2&C\,03+D\,12&I'\,14+J\,23\\
+ 3&G\,04+H'\,13&24\\
+ 4&K'\,14+L'\,23&34 .
+ \end{array}
+\]
+The capital letters in this display are scalars.
+Column pairs \(03,04,14\) of \eqref{eq:altcolumns} give
+\(BG=1,\ AK'=-1,\ EL'=1\).
+Pairs \(02,12,23,24\) give in order
+\[
+ J=AD+BC,\qquad -I'=ED,\qquad -C=JG,\qquad D=I'L'+JK'.
+\]
+Consequently \(BC=-J\) and \(2AD=-J\). Substitution gives
+\(5J=0\), so \(J=C=D=0\), contradicting the basis property.
+We conclude that
+\begin{equation}\label{eq:constant}
+ d_i=d,\qquad g_i=g,\qquad u_j=g+2d .
+\end{equation}
+
+\subsection{What the inclusive sums alone detect}\label{sub:linear}
+For comparison we give a useful independent test when at least
+three equations are linear. It illustrates the extra information
+required in the arbitrary-degree case. Already \eqref{eq:inclusive}
+and the fourth Chern moment force all five equations to be linear.
+Indeed the multiplicity at the maximum on the left is triangular.
+Exactly four linear equations give multiplicity \(4\) or \(12\) on
+the right, and exactly three with equal shifts give \(9\), all
+impossible. With three linear equations and unequal shifts let
+\(w=g_2-g_1>0\) and let \(a\le b'\) be the excesses over one of
+the last two degrees. Put \(t_i=\max_j u_j-u_i\). Then
+\[
+ \sum_{i\le j}z^{t_i+t_j}=(1+z^w+z^{2w})(3+z^a+z^{b'}).
+\]
+There are two zeros among the \(t_i\). The top coefficient cannot
+be two, so \(a<b'\). The first positive coefficient is even on the
+left, forcing \(a=w\) and coefficient four. Hence the list is
+\(0,0,w,w,t\), with \(t>w\). At the second largest exponent the
+left coefficient is two. On the right the two contenders are
+\(b'+w\) and \(3w\), each with coefficient one unless they coincide.
+Thus \(b'=2w\), and the top exponent gives \(t=2w\).
+
+Put \(m_0=1+2w\), so the degrees in descending order are
+\(m_0,m_0-w,m_0-2w,m_0-2w,m_0-2w\).
+Center the generator degrees by adding \(c/2\). By
+\eqref{eq:sumg} and the maximum in \eqref{eq:inclusive} the middle
+shifts become \(G_\pm=(-e\pm w)/2\), and the right shifts are
+\(U_i=iw-(m_0+w)/2\) for \(i=0,1,1,2,2\), counted with multiplicity.
+The left shifts are their negatives. In even orders \(j=2,4\) the
+centered power sums of \(F\) are
+\[
+ P'_j=\sum_{G=G_\pm}\left(G^j-\sum_a(G+d_a)^j+
+                 \sum_{a<b}(G+d_a+d_b)^j\right)-2\sum_i U_i^j .
+\]
+The two centered roots are opposite, requiring
+\(P'_4-(P'_2)^2/2=0\). Expanding the displayed powers gives
+\[
+ 3m_0^2w^2+6m_0w^3-\tfrac{99}4 w^4
+   =\tfrac34w^2\big(148-(w-12)^2\big),
+\]
+which cannot vanish for a positive integer \(w\). One may check
+the expansion by doubling every shift, forming twice the fourth
+sum less the square of the second, and dividing by \(32\).
+For five linear equations the maximum multiplicity must be fifteen
+rather than five, so the shifts coincide and so do all \(u_i\).
+After normalization \(c=-1,\ g_i=-2,\ u_i=0\).
+
+\section{Obstructing extension after finite pullback}\label{sec:formal}
+
+Every bundle on \(H\) has compatible extensions to all infinitesimal
+neighborhoods by projection from a point off \(H\). The difficulty
+is local freeness at points away from the hyperplane. We first
+identify a situation in which every formal extension comes from
+varying five forms. Their unavoidable common zero will detect the
+failure of local freeness.
+
+\subsection{Graded base change}
+Let \(H=\PP(V)\), \(\dim V=5\), and write the target ring of
+coordinates as \(R=k[y_0,\ldots,y_4]\). A finite map is specified
+by \(y_i\mapsto f_i\in S_d\) with no projective common zero. Conversely
+five such forms define a finite surjective map. Indeed they are
+parameters and form a regular sequence in the polynomial ring, which
+is Cohen--Macaulay. Give \(y_i\) weight \(d\) for base change and lift
+a homogeneous basis of \(S/(f)\) to elements \(b_\lambda\) of degrees
+\(e_\lambda\). They generate \(S\) over \(R\) by reduction in degree.
+The Koszul formula
+\[
+ \sum_\lambda z^{e_\lambda}=(1+z+\cdots+z^{d-1})^5=:L_d(z)
+\]
+shows that the proposed free module has exactly the Hilbert series
+of \(S\), proving freeness and algebraic independence. Passing to
+the degrees congruent to \(t\) modulo \(d\) on the standard target
+charts gives
+\begin{align}
+ f_*\OO_H(t)&=\bigoplus_{e_\lambda\equiv t\bmod d}
+       \OO_H((t-e_\lambda)/d),\notag\\
+ h^q((f^*G)(t))&=\sum_j [z^{t-dj}]L_d(z)\,h^q(G(j)).
+ \label{eq:base}
+\end{align}
+The second formula follows by finiteness and projection. Each
+residue occurs \(d^4\) times, by prescribing the first four
+exponents in \([0,d-1]\).
+
+In \eqref{eq:constant} we now have \(B_f=(f^*B_0)(-2d)\).
+Twist \eqref{eq:monad} by \(g+2d\). Since \(2g=-c-5d\),
+the end terms are \(5\OO(-d)\) and \(5\OO\). Every column and
+row descends to the target by \(B_0^\vee=B_0(1)\) and
+\[
+ H^0((f^*B_0)(d))=f^*H^0(B_0(1))
+\]
+where the right side denotes the image on sections. Indeed only
+\(j=1\) occurs in \eqref{eq:base} by \eqref{eq:bott}.
+Surjectivity of \(f\) descends the zero composite and fiber ranks,
+giving a monad \eqref{eq:pure}. The pullback of its locally split
+sequences has the prescribed cohomology.
+
+\begin{prop}\label{prop:formal}
+Let \(G\) be a bundle of any rank on \(\PP^4\) with
+\begin{equation}\label{eq:deftest}
+ \HH1G\ne0,\qquad h^1((\End G)(-1))=5,\qquad
+ H^1((\End G)(-j))=0\quad(j\ge2).
+\end{equation}
+No twist of \(f^*G\) extends to \(X\) for any finite self-map \(f\).
+\end{prop}
+
+\begin{proof}
+A vector \(v\in V\) differentiates homogeneous functions on the
+cone, lowering degree by one. In local frames with \(s_i=g_{ij}s_j\)
+the matrices \((\partial_v g_{ij})g_{ij}^{-1}\) form a cocycle of
+\((\End G)(-1)\) by the product rule. Denote its class by
+\(\delta(v)\). Suppose this class vanishes for \(v\ne0\). There
+are matrices \(A_i\) of degree \(-1\) with
+\(\partial_vg_{ij}=g_{ij}A_j-A_i g_{ij}\). Thus \(\partial_v+A_i\)
+on local homogeneous representatives commutes with the gluings
+and acts on the direct sum of the complexes for \(G(t)\), lowering
+the twist by one. For a linear form \(a\) with \(a(v)=1\) its
+commutator with multiplication by \(a\) is the identity on
+\(\HH1G\). A commutator has trace zero, while the identity on
+this nonzero finite-dimensional space has nonzero trace. Thus
+\(\delta\) is injective, even without the two dimension hypotheses.
+Under \eqref{eq:deftest} it is an isomorphism.
+
+For \(j\ge1\), pullback followed by multiplication gives
+\begin{equation}\label{eq:directions}
+ S_{d-j}\otimes_k H^1((\End G)(-1))
+ \xrightarrow{\ \sim\ } H^1((\End(f^*G))(-j)).
+\end{equation}
+Only the target twist \(-1\) can contribute in \eqref{eq:base}
+and in degree \(d-j<d\) the quotient by the equations agrees with
+\(S\). Negative pieces of \(S\) are zero.
+
+Untwist a putative extension \(E\). Use a normal coordinate \(z\),
+so \(\whS=S[z]\), and set \(H_j=(z^{j+1}=0)\).
+Starting with \(f\) on \(H\), choose five forms \(P_i(x,z)\) of
+degree \(d\) lifting the \(f_i\) and compatible isomorphisms from
+\(P^*G\) to \(E\) on successive \(H_j\). The common zero set of
+these forms misses \(H\), so each defines a map together with the
+others on every \(H_j\).
+
+More precisely, lift an isomorphism through \(H_{j-1}\) locally
+on an affine trivializing cover of \(H_j\). The matrices lift and
+remain invertible since the reduction ideal is square-zero.
+On overlaps the discrepancies from the identity, divided by \(z^j\),
+form a cocycle of \((\End(f^*G))(-j)\). Products of two discrepancy
+terms vanish, so changing the lifts adds a coboundary, and a zero
+class is exactly the condition for gluing. Replacing \(P\) by
+\(P+z^jq(x)\), \(q\in V\otimes S_{d-j}\), changes the class up to
+the convention for its sign by the image of \(q\) under \(\delta\)
+and \eqref{eq:directions}. Indeed the linear term of \(g_{ab}(P+z^jq)\)
+modulo \(z^{j+1}\) uses the derivatives at \(f\).
+This removes every discrepancy without changing earlier orders.
+After order \(d\) the forms remain fixed and the obstruction groups
+for lifting the isomorphisms vanish.
+
+Give \(\Gamma=\HH0G\) its target grading multiplied by \(d\) in tensor
+products. The parameters \(P_0,\ldots,P_4,z\) make \(\whS\) free
+over \(R[z]\) with the same basis \(b_\lambda\) by the Hilbert
+series argument. In particular \(\whS/(z^{j+1})\) has homogeneous
+\(R\)-basis \(z^a b_\lambda\), \(0\le a\le j\).
+The proof of \eqref{eq:base} on this finite thickening gives
+\[
+ \HH0(H_j,P^*G)=\Gamma\otimes_R\big(\whS/(z^{j+1})\big)
+\]
+compatibly with multiplication and reduction. In each fixed degree
+these modules stabilize to \(\Gamma\otimes_R\whS\), since \(\Gamma\)
+is bounded below. For fixed \(t\), the map
+\(H^0(E(t))\to H^0(H_j,E(t)|_{H_j})\) is an isomorphism for large
+\(j\) by vanishing of \(H^0,H^1\) at twist \(t-j-1\).
+The compatible isomorphisms therefore yield a graded isomorphism
+\[
+ \HH0E\simeq\Gamma\otimes_R\whS .
+\]
+Five positive-degree forms in six variables have a projective common
+zero by the height bound, necessarily with \(z\ne0\).
+Dehomogenizing at \(z=1\), the fiber there has dimension
+\(\dim_k\Gamma/(y_0,\ldots,y_4)\Gamma\). The module \(\Gamma\)
+has rank \(\rk G\) by localization. If generated by that many
+elements, it would be the quotient of a graded free module of equal
+rank with torsion kernel, necessarily zero. Sheafifying would split
+\(G\), contrary to \(\HH1G\ne0\). Thus the fiber has dimension
+strictly greater than the rank, contradicting local freeness.
+\end{proof}
+
+\subsection{The endomorphism calculation}
+We verify \eqref{eq:deftest} for every locally free monad of
+shape \eqref{eq:pure}. Denote its cohomology by \(G\).
+The character is \(15-10e^\xi+2e^{2\xi}-5e^{-\xi}\), whence
+\((c,b)=(-1,4)\). The end sequences and \eqref{eq:bott} give
+\[
+ H^0(G)=0,\qquad h^1(G)=5,\qquad
+ \HH2G=k(2)^{\oplus2}.
+\]
+The right generators are minimal since no sections of \(B_0\)
+occur at twist zero or below. The same holds in the twisted dual.
+Thus the alternating lift constructed in Section~\ref{sec:ext}
+applies. In fact the lift here is unique after prescribing determinant
+duality. The end maps are fixed by the connecting isomorphisms in
+degree zero, and \(\Hom(C,G)=\Hom(G,A)=0\). The two end extension
+maps are therefore unique. The remaining ambiguity is in
+\(\Hom(P,A)=0\), using also \(\Hom(C,A)=0\). Transposition induces
+the negative on \(G\) and hence on \(B\). Writing
+\(B=W_0\otimes B_0,\ \dim W_0=2\), \eqref{eq:hom} identifies the form
+with a nondegenerate alternating form on \(W_0\) times the symmetric
+wedge form on \(B_0\).
+
+The tensor groups needed are
+\begin{equation}\label{eq:flip}
+ \HH1(B_0\otimes B_0)=\extp^4 V^\vee\text{ in degree }0,\qquad
+ H^2((B_0\otimes B_0)(-1))=\extp^3 V^\vee .
+\end{equation}
+The first follows from \eqref{eq:Kosone} in the coordinate case
+after shifting by four. For the second resolve one factor by
+\(\mathcal C=[\extp^2V^\vee\OO\to V^\vee\OO(1)\to\OO(2)]\).
+The first two columns after tensoring with \(B_0(-1)\) are acyclic
+and the last gives \(H^0(B_0(1))\). A section \(s\) of \(B_0(1)\)
+in one factor sends the generator of \(H^2(B_0(-2))\) to \(s\)
+under this identification, by resolving the other factor.
+
+Interchange acts by minus on the first group and plus on the second.
+Indeed the terms of \(\mathcal C\otimes\mathcal C\) at twists zero
+and \(-1\) have no higher cohomology. At zero the \((2,2)\) exterior
+shuffle of a four-form in complex bidegree \((0,0)\) has two partial
+differentials, the first Koszul relation in bidegree \((0,1)\)
+and its flip in \((1,0)\). Their sum is a boundary. The relation
+represents the corresponding generator since the section module of
+\(B_0\) has generators \(\extp^3V^\vee\) in degree one and relations
+\(\extp^4V^\vee\) in degree two. At twist \(-1\) the difference of
+the two shuffles of a triple has differential with opposite outside
+components and zero mixed component as in \eqref{eq:Kosact}. This
+identifies the two flipped representatives with the same sign.
+
+Let \(I_0\subset W_0\otimes H^0(B_0(1))\) be the five-dimensional
+space of columns of \(\alpha\). We claim that symmetrization gives
+an injection
+\begin{equation}\label{eq:symcolumns}
+ I_0\otimes W_0\longrightarrow\Sym^2 W_0\otimes H^0(B_0(1)).
+\end{equation}
+A nonzero tensor in the kernel would lie in
+\(\extp^2 W_0\otimes H^0(B_0(1))\). Thus \(I_0\) would contain
+both \(w_1\otimes s,w_2\otimes s\) for a basis of \(W_0\) and
+a nonzero three-form \(s\). Isotropy would give
+\((\iota_x s)\wedge(\iota_x s)=0\) for every \(x\in V\).
+Via a volume form the corresponding bivector would have projected
+rank at most two on every \(V/kx\). A bivector of rank four keeps
+rank four for \(x\) outside its support. One of rank two projects to
+zero for \(x\) in its support, making a nonzero constant combination
+of columns vanish at that point. Both contradict the hypotheses.
+
+Since \(\End G=\OO\oplus(\Sym^2 G)(1)\), compute the latter
+summand after twisting by \(-j\), \(j\ge1\). The positive projector
+on the tensor square of the monad gives, before twisting,
+\[
+ \extp^2 A,\quad A\otimes B,\quad \Sym^2 B\oplus(A\otimes C),
+ \quad B\otimes C,\quad\extp^2 C .
+\]
+In total degree one after twisting by \(1-j\), column zero gives
+only the five dimensions at \(j=1\) from
+\(\extp^2W_0\otimes H^1(\extp^2 B_0)\).
+Column \(-1\) can contribute ten dimensions at \(j=2\) only.
+Its first differential into \(H^2((\Sym^2B)(-1))\) is
+\eqref{eq:symcolumns} up to a nonzero scalar by the section map
+and the positive flip in \eqref{eq:flip}. It has zero kernel.
+The other positions use third cohomology of lines,
+\(H^0(B_0(1-j))=0\), or a negative cohomological degree.
+These upper bounds and the trace injection in
+Proposition~\ref{prop:formal} prove \eqref{eq:deftest}.
+Composition of finite self-maps and adjustment of twists now prove
+Theorem~\ref{thm:ci}. In the single-twist case \(D=k\) and
+normalization forces \(c=-1,\ g=-2\) by duality.
+
+\begin{remark}\label{rem:single}
+For a single nonzero twist one can also read off the monad directly.
+In this remark let \(G\) denote the bundle under consideration.
+The common degree is \(-2\) after normalization, and
+\(m=\dim L_{-2}\) is positive and even by alternation.
+The generator window gives \(u_i=0\) for every \(i\). The middle
+is \(mB_0\) plus lines, so \(r\ge3m-1\).
+By \eqref{eq:flip} and \(\HH1B_0=0\), the first cohomology of
+\(\extp^2B\) has dimension \(5\binom{m+1}2\) in twist zero.
+The second term of \eqref{eq:genbound} vanishes there, giving
+\((3m-1)3m\le r(r+1)\le5m(m+1)\). Hence \(m=2,r=5\) and no
+lines remain. This argument also applies to nonstable input.
+
+For comparison, the same restriction on end degrees follows from
+\eqref{eq:genbound} alone with minimality. Write
+\(C=\bigoplus\OO(c_i)\), \(p'=\max c_i,\ q'=\min c_i\).
+The line degrees of \(B\) are symmetric about \(-1/2\), since
+\(B\simeq B^\vee(-1)\) by the matching of minimal monads and
+the section series of the remaining lines agree after removing
+\(mB_0\). If \(q'<0\), the row to \(\OO(q')\) receives nothing
+from \(B_0\) by \eqref{eq:bott}. It needs at least five line
+summands of degree at most \(q'-1\) since fewer positive-degree
+forms have a common zero. Hence there are at least five summands
+of degree at least \(-q'\). If \(p'\le-q'\), all these are killed
+by \(\beta\). For \(b'\ge-q'\) the maps
+\(H^0(K(-b'))\to H^0(G(-b'))\) are isomorphisms since the largest
+line degree in \(A\) is \(-1-q'\). Choose a maximal section
+\(\OO(s)\subset G\), now with \(s\ge-q'>0\). Its quotient is an
+ideal twisted by \(-1-s\), so all the indicated sections are
+multiples of this one. The isomorphisms preserve products, contrary
+to the generic independence of the corresponding line summands of
+\(B\). Thus \(q'<0\) forces \(p'\ge1-q'\).
+For \(p'>0\) this gives \(-2p'<q'-1\), also true if \(q'\ge0\).
+At \(-2p'\) both terms of \eqref{eq:genbound} vanish, as the
+first is supported at zero and the second at \(c_i-1\).
+This forces \(p'=q'=0\).
+\end{remark}
+
+\subsection{The cyclic example}
+In a cyclic basis of \(V\) indexed by \(\ZZ/5\), take the rows of
+the right map in \eqref{eq:pure} to be contractions with
+\[
+ a_i=e_{i+1}\wedge e_{i-1},\qquad b_i=e_{i+2}\wedge e_{i-2}.
+\]
+Use the alternating adjoint for the left map. This is the normalized
+Horrocks--Mumford presentation \cite{HM,D90}. The composite vanishes
+since \(a_i\wedge b_j=b_i\wedge a_j\), both sides zero for \(i\ne j\).
+For completeness the section calculation is
+\[
+\begin{array}{c|rrrrr}
+ t&0&1&2&3&4\\\midrule
+ \dim H^0(C(t))&5&25&75&175&350\\
+ \rk H^0(\beta(t))&0&15&65&173&350\\
+ h^1(F_{\rm HM}(t))&5&10&10&2&0 .
+\end{array}
+\]
+Here is an exact elimination procedure giving the ranks. For every
+increasing triple \(J\) and \(a=1,2\), take the column with entries
+\(e_J^\vee(e_{i+a},e_{i-a},x)\) and multiply by all monomials of
+degree \(t-1\). These span the image by the exterior Euler resolution.
+Order target coordinates by row and then sorted tuple of variable
+indices. Repeatedly subtract the entry at the least occupied
+coordinate times the previously retained column normalized there.
+If there is no such pivot, divide by that entry and retain the
+column. This preserves the span and gives distinct leading coordinates,
+hence the counts in the second row. The degree-four surjection
+implies sheaf surjectivity by generation of \(5\OO(4)\), and
+the adjoint is a subbundle. Multiplication preserves the surjection
+in larger degrees.
+
+There is no first cohomology in negative twists and the only second
+group has dimension two at \(-2\). Stability follows from \(H^0=0\)
+as explained in Section~\ref{sec:stable}. For \(t\ge0\),
+\(h^0(t)=P_4(t)+h^1(t)\), and \(h^0(t)=0\) for \(t<0\).
+Duality gives \(h^{4-i}(t)=h^i(-4-t)\). By \eqref{eq:base} the first
+and second cohomology series of \(f^*F_{\rm HM}\) are
+\[
+ L_d(z)(5+10z^d+10z^{2d}+2z^{3d}),\qquad 2z^{-2d}L_d(z),
+\]
+of lengths \(27d^5,2d^5\), respectively. Its Chern pair
+\((-d,4d^2)\) becomes, after twisting by \(\lfloor d/2\rfloor\),
+\((0,15d^2/4)\) for even \(d\) or \((-1,(15d^2+1)/4)\) for odd \(d\).
+All pass the five-space test since they occur on four-space.
+For the original class \(P_6(-6;-1,4)=-8/3\), illustrating the
+change in dimension six.
+
+\section{Hyperplane quotients and short middle modules}\label{sec:short}
+
+\subsection{Restriction and cyclic quotients}
+For \(0\ne x\in\whS_1\) put \(D_x=N/xN,\ N[x]=(0:_N x)\),
+\(F=E|_{H_x}\), and \(M_X=\HH1E\). By restriction and
+\(\HH3E=N^\vee(6+c)\) we have
+\begin{align}
+ 0&\longrightarrow M_X/xM_X\longrightarrow M
+                  \longrightarrow N[x](-1)\longrightarrow0,\label{eq:restr1}\\
+ 0&\longrightarrow D_x\longrightarrow L
+                  \longrightarrow D_x^\vee(5+c)\longrightarrow0 .
+ \label{eq:restr2}
+\end{align}
+Indeed the last quotient in degree \(t\) is dual to
+\((D_x)_{-5-c-t}\). The product of two restricted classes comes
+from \(\HH4\det E=0\), so \(D_x\) is isotropic, and its half
+dimension makes it Lagrangian. If \(D_x=0\), then \(N=0\) by
+finite length and \(F\) splits by \eqref{eq:length}, hence so does \(E\).
+
+Suppose \(D_x\) is a shift of a nonzero cyclic complete intersection.
+Its dual is a shift of the same algebra by the socle pairing.
+Choose a homogeneous generator \(u\) of \(D_x\) and lift a generator
+of the quotient to \(v\in L\). The two cyclic spans are isotropic
+by balance. An element of the intersection pairs to zero with both
+spans, hence with all of \(L\), and is zero. Therefore \(L\) is a
+direct sum of two shifts of the same algebra. Theorem~\ref{thm:ci}
+contradicts extension. In particular a nonsplit \(E\) cannot have
+cyclic \(N\) with at least four independent linear annihilators,
+since we could choose \(x\) so at most one variable remains. A nonzero graded cyclic
+quotient then is a shift of \(k\) or of a one-variable algebra modulo
+a pure power.
+
+For the length-one case there is also a direct check. The all-linear
+calculation of Section~\ref{sub:linear} gives \(D_x=k(2)\) after
+normalization, with \(M\) generated in degree zero.
+Iterating \(N=ku+xN\) gives a single string of length \(a\).
+Its last element gives a generator of \(N[x](-1)\) in degree
+\(-2+a\), hence \(a=2\) by \eqref{eq:restr1}. Some nonzero linear
+form kills this entire string since the action between its two
+one-dimensional layers is scalar-valued. The corresponding quotient
+is the one-variable algebra of length two, excluded already by
+Section~\ref{sub:linear}.
+
+\subsection{A rank formula for square-zero action}
+Suppose \(\mm^2L=0,\ \ell L=2p>0\). Its radical is isotropic,
+with orthogonal the socle. Extend the radical to a homogeneous
+Lagrangian \(B_-\) inside the socle, and choose a homogeneous
+complementary Lagrangian \(B_+\). On the orthogonal quotient one
+pairs bases in complementary degrees and uses a symplectic basis in
+any self-paired degree. Lifts of the dual basis can be made isotropic
+by subtracting half their pairing matrix in the first Lagrangian.
+In dual bases all five actions vanish on \(B_-\) and map \(B_+\)
+to \(B_-\) by skew matrices, since
+\(\langle xu,v\rangle=-\langle xv,u\rangle\).
+
+Write \(d_1,d_2\) for the first two differentials in the negative
+sector of \eqref{eq:diag}. The rank of \(d_1\) cancels in the
+difference
+\begin{equation}\label{eq:cancellation}
+ \ell V_J-\ell\extp^2_S L
+ =5\binom{2p+1}2-\binom{2p}2-\rk d_2 .
+\end{equation}
+The part \(d_{++}\) on top pairs \(\extp^2_k B_+\) with two
+letters lands in the mixed part \(B_+\otimes_k B_-\) with one
+letter. The mixed part \(d_{+-}\) lands in \(\Sym^2_k B_-\) with
+one letter, and bottom pairs map to zero. Put
+\[
+ D_T=10\binom p2-\rk d_{++},\qquad
+ D_B=5\binom{p+1}2-\rk d_{+-},\qquad K_0=\ell(W/V_J).
+\]
+All three are nonnegative. The right side of \eqref{eq:cancellation}
+is \((p^2+17p)/2+D_T+D_B\), so \eqref{eq:length} gives
+\begin{equation}\label{eq:losses}
+ D_T+D_B+K_0=p(11-p)/2 .
+\end{equation}
+In particular \(p\le11\). The part of \(V_J\) dual to bottom
+pairs has dimension \(D_B\), since \(d_1\) kills those pairs.
+
+\begin{lemma}\label{lem:summand}
+An orthogonal summand of \(L\) consisting of two shifts of \(D=k\)
+or of \(D=k[t]/(t^2)\) with one active direction must be all of \(L\).
+\end{lemma}
+\begin{proof}
+For any square-zero module \(Z\) with such a perfect alternating
+form put
+\[
+ \epsilon(Z)=\ell\Tor_1^S(Z,Z)^--\ell\extp^2_S Z-7\ell Z .
+\]
+The indicated two-copy summand has \(\epsilon=0\) by the computation
+for a complete intersection. For an orthogonal complement \(Z\)
+of length \(2r'>0\), the dimension estimate in
+\eqref{eq:cancellation} uses only the skew action, giving
+\(\epsilon(Z)\ge-r'(11-r')/2\).
+The cross sector of a direct sum contributes one ordinary cross
+Tor for each pair of summands by subtracting the signed swap.
+Its excess over the cross exterior length is
+\[
+ 2\big(\ell\Tor_1^S(D,Z)-\ell(D\otimes_S Z)\big)\ge6r'.
+\]
+For \(D=k\), let the combined action image on \(Z\) have dimension
+\(d'\). In the coordinate Koszul complex top-input cycles in degree
+one have dimension \(5r'-d'\). Boundaries have no top component.
+Subtracting \(2r'-d'\) proves the inequality. For the other \(D\)
+use four independent linear coordinates and the square of the fifth.
+The square acts by zero. Its exterior factor cancels degree-zero
+homology in the difference, leaving first homology for four
+coordinates, of dimension at least \(4r'-r'\) by the same argument.
+Thus \(\epsilon(L)>0\), contrary to \eqref{eq:WV} and
+\eqref{eq:length}.
+\end{proof}
+
+A homogeneous common kernel vector of the five skew matrices and
+its bottom dual split off an orthogonal pair of residue fields.
+The complement is a submodule by balance. A common kernel, if
+nonzero, has a homogeneous member, and failure of the images to
+span the bottom is equivalent by skewness to such a kernel.
+Thus neither phenomenon occurs for \(p>1\).
+
+\subsection{Strings and lengths four and six}
+For a linear form \(y\) acting on \(L\) without any annihilator
+hypothesis, let \(a\) be the maximum length of a \(y\)-string.
+Choose homogeneous \(u,v\) with
+\(\langle y^{a-1}u,v\rangle\ne0\). Their strings are isotropic,
+of length \(a\), and pair perfectly by the nonzero antidiagonal
+and vanishing beyond it. Their orthogonal complement is balanced
+for \(y\). Iteration therefore gives an even number of strings.
+
+If the two strings exhaust \(L\), put \(D=k[y]/(y^a)\).
+The form is a functional nonzero on \(y^{a-1}\) applied to the
+ordinary alternating determinant on \(D^2\) in the string basis.
+Every other multiplication is \(D\)-linear and self-adjoint.
+Testing also after multiplying one input by any element of \(D\)
+and using the perfect product pairing gives the matrix equation
+\(A^t J_2=J_2A\) over \(D\), with \(J_2\) the standard alternating
+matrix. Comparing the four entries shows \(A\) is scalar over \(D\).
+Degree one forces a multiple of \(y\). Thus \(L\) is two shifts of
+a common complete intersection with four linear equations and one
+of degree \(a\). Section~\ref{sub:linear} forces \(a=1\).
+
+Suppose \(\ell L\in\{4,6\}\). If \(\mm^2L\ne0\), polarization gives
+some \(y\) with \(y^2L\ne0\). The two strings consume at least six
+dimensions and hence exhaust \(L\), impossible. Now assume square-zero
+action. At \(p=2\) any nonzero skew matrix is invertible and all
+are proportional. This gives the excluded two strings of length two.
+Zero action is ruled out by Lemma~\ref{lem:summand}.
+
+At \(p=3\) the action span has dimension at least two since every
+skew three-by-three matrix is singular. If it has dimension two,
+three independent letters kill \(L\), so
+\(D_T\ge\binom32\binom32=9\). Choose the two remaining matrices
+\(A_1,A_2\) and a nonzero functional \(f\) on the bottom killing
+\(\im A_2\). Applying \(f^2\) to the first-letter component and
+zero to the others annihilates \(\im d_{+-}\), since only the
+second active letter can contribute to this component. Thus
+\(D_B\ge1\), contradicting \eqref{eq:losses}.
+If the span has dimension three, each pair of distinct homogeneous
+top basis vectors pairs nontrivially after a linear multiplication.
+All three pair sums are \(-6-c\). Normalization forces \(c=0\)
+and all top degrees \(-3\), with bottom degrees \(-2\).
+The generator window and duality now give \(P_4(-2)=3\), or
+\(b(b+1)=36\), impossible in integers. This proves all of
+Theorem~\ref{thm:identity}.
+
+It follows from \eqref{eq:restr2} and the cyclic exclusion that for
+nonsplit \(E\), \(\ell D_x\ge4\) for every \(x\ne0\).
+If \(\mm N=xN\), both ends of \eqref{eq:restr2} are killed by
+linear forms, so \(\mm^2L=0\) and \(\ell D_x\le11\).
+For any flag in Theorem~\ref{thm:split}, the number of strings
+of \(L\) under \(y\) is \(\ell(L/yL)=\ell L[y]\). It is positive
+and even. Two strings would force \(a=1\) and \(\ell D_x=1\).
+There are therefore at least four, and restriction gives
+\begin{equation}\label{eq:flag}
+ 0\longrightarrow M/yM\longrightarrow \HH1(E|_Y)
+      \longrightarrow L[y](-1)\longrightarrow0 .
+\end{equation}
+Since \(M\ne0\), its quotient contributes at least one more.
+In each twist we also have \(h^1(E|_Y(t))\ge\dim L[y]_{t-1}\).
+
+\section{Generator degrees and splitting on five-space}\label{sec:gaps}
+
+Assume throughout this section that \(E\) is normalized and
+nonsplit. First suppose only that \(xN=\mm N\) for one nonzero
+\(x\). Take \(B_-=D_x=N/\mm N\) in \eqref{eq:restr2}, and
+\(B_+\) a complementary homogeneous Lagrangian. We have
+\(4\le p=\dim B_-\le11\). The five matrices have no common kernel
+and their images span \(B_-\).
+
+\subsection{A finite list of multiplicities}
+Label a top block by the degree \(d\) of the bottom block it pairs
+with. Its own degree is \(-5-c-d\) and its only possible target
+has degree \(d'=-4-c-d\). A fixed point can occur only at \(c=0\),
+\(d=-2\). Denote its multiplicity by \(k_0\). Every other label
+belongs to a complementary pair, since no block is killed, and
+these pairs and the fixed block are mutually orthogonal submodules.
+A fixed block of size one has zero action. A fixed block of size
+two or a pair of multiplicities \((1,1)\) gives an orthogonal
+two-string summand with one active direction, excluded by
+Lemma~\ref{lem:summand}. Thus \(k_0=0\) or \(k_0\ge3\), and each
+pair \((a,b')\) satisfies \(a+b'\ge3\).
+
+Index the top blocks individually and let \((x_i,y_i)\) give their
+dimensions and the dimensions of their respective targets. Use
+\((k_0,k_0)\) when present and both \((a,b'),(b',a)\) for each pair.
+Writing \(v_+=\max(v,0)\), we have
+\begin{align}
+ D_T\ \ge\ \mathcal B
+ &:=\sum_i\left(5x_i(x_i-1)-5x_i y_i+\binom{y_i}2\right)_+
+ \notag\\
+ &\quad+\sum_{j<i}\big(10x_ix_j-5(x_i y_j+x_j y_i)+y_i y_j\big)_+ .
+ \label{eq:blocks}
+\end{align}
+Indeed the image of the two-letter input from block \(i\) lies in
+the kernel of \(d_1\) in the mixed space of dimension \(5x_i y_i\).
+There \(d_1\) maps onto the wedge of the target block, since the
+action images span it and the second bottom entry is arbitrary.
+For different blocks the corresponding two mixed spaces map onto
+the cross product of their target blocks. Subtract these kernel
+capacities from the input dimensions. The source and target
+decompositions are direct over the unordered pairs of block
+indices, even if some internal degrees coincide.
+
+Here is the complete enumeration with at least one complementary pair.
+For each \(p\) and \(k_0\in\{0,3,\ldots,p-1\}\), begin with
+remainder \(p-k_0\). Append a pair \(1\le a\le b'\) of sum at least
+three and at most the remainder, lexicographically no smaller than
+the preceding pair. Subtract its sum and repeat, recording the list
+at zero. Deleting the final pair gives the unique preceding step.
+The table evaluates \eqref{eq:blocks} against \eqref{eq:losses}.
+Every retained list has \(k_0=0\). The last column gives the smallest
+rejected value of \(\mathcal B\).
+\begin{equation}\label{eq:tableblocks}
+ \begin{array}{c|rrcrr}
+ p&\text{lists}&p(11-p)/2&\text{retained}&\mathcal B&\text{least rejected}\\\midrule
+ 4&2&14&(2,2)&4&15\\
+ 5&2&15&(2,3)&2&40\\
+ 6&5&15&(3,3)&9&18\\
+ 7&8&14&(3,4)&10&16\\
+ 8&14&12&\varnothing&-&16\\
+ 9&21&9&\varnothing&-&21\\
+ 10&33&5&\varnothing&-&25\\
+ 11&49&0&\varnothing&-&32
+ \end{array}
+\end{equation}
+No distance between degrees has been bounded.
+
+\subsection{One degree and adjacent degrees}
+If there is only the fixed block, \(L\) has \(p\) entries in each
+of degrees \(-3,-2\). The generator window and duality show
+\(P_4(-2)=p,\ P_4(-1)=-h^1(F(-1))\). Thus
+\[
+ p=b(b+1)/12,\qquad h^1(F(-1))=b-p .
+\]
+The latter is nonnegative. The first equation with \(4\le p\le11\)
+and the residues give \((b,p)=(8,6),(11,11)\).
+The module \(N\) is generated in degree \(-2\), with
+\(\dim N_{-2}=p\). By \eqref{eq:restr1} the kernel of
+\(x:N_{-2}\to N_{-1}\) has dimension at most \(b-p\).
+Thus \(\dim N_{-1}\ge2p-b\), giving the two lower bounds on length.
+
+Otherwise write \(d,d+\delta\) for the degrees, of multiplicities
+\(a,b'\) in that order. We have \(2d+\delta=-4-c,\ \delta>0\).
+If \(\delta=1\), then \(c=-1,\ d=-2\). In degrees \(-3,-2,-1\)
+the dimensions of \(L\) are \(b',2a,b'\). The generator window
+gives \(M_t=0\) for \(t<-1\) and \(H^0(F(-1))=0\). Hence
+\[
+ b(b+2)/12=2a,\qquad h^1(F(-1))=b'-b(b-4)/12\ge0 .
+\]
+For \(a=1,2,3,4\), the values of \((b+1)^2=24a+1\) are
+\(25,49,73,97\). The list \eqref{eq:tableblocks} therefore forces
+\(a=2,\ b'=2\) or \(3\). The roots \(6,-8\) give \(b(b-4)/12=1,8\),
+respectively. Thus \(b=6,\ h^1(F(-1))=b'-1\).
+
+We have \(h^1(F)=7+h^0(F)\le8\). Indeed any two sections have
+zero determinant since \(c=-1\). A nonzero section has no divisorial
+zeros by \(H^0(F(-1))=0\). A rational proportionality factor then
+has no pole at any divisor and is constant by normality.
+Consequently \(\dim W_{-1}\le8(b'-1)\) from the two degrees
+\(-1,0\). In \eqref{eq:diag} take the two-dimensional top paired
+with the lower bottom degree and its \(b'\)-dimensional target.
+This mixed space with one letter has dimension \(10b'\).
+Its outgoing rank is at most \(\binom{b'}2\), and its incoming
+rank is at most ten from the two-dimensional top block paired with
+itself. No other top block maps to this target. Its Tor dual has
+degree \(-5-2c-(-2-1+1)=-1\). Hence
+\[
+ \dim (V_J)_{-1}\ge10b'-\binom{b'}2-10 .
+\]
+This would require \(9\le8\) or \(17\le16\), contradicting
+\eqref{eq:WV}. We used only \(xN=\mm N\) in this argument.
+
+\subsection{A length estimate for arbitrary action}
+For any \(x\ne0\), let \(g_1,\ldots,g_p\) be the degrees of a
+homogeneous vector-space basis of \(D_x\). By \eqref{eq:restr2}
+the last degree of \(L\) is
+\(h=\max(\max_i g_i,-5-c-\min_i g_i)\). The degrees
+\(v_1\le\cdots\le v_p\) of a basis of \(N[x](-1)\) have the same
+count by rank-nullity. This module is generated in degrees at most
+\(h+2\) by \eqref{eq:restr1}. Above that bound a nonzero degree
+requires a nonzero preceding degree, whence \(v_i\le h+2+i-1\).
+The kernel-cokernel sequence gives
+\[
+ (1-z)\Hilb N=\sum_i(z^{g_i}-z^{v_i}),\qquad
+ \ell N=\sum_i(v_i-g_i)\le p(h+2)+\binom p2-\sum_i g_i ,
+\]
+where the equality follows by differentiation at one. When
+\(xN=\mm N\), every top block maps into a bottom block one degree
+higher, so \(h=\max_i g_i\). The upper bound becomes
+\(p(p+3)/2+\sum_i(h-g_i)\). This gives \(27,77\) for the fixed
+cases and the asserted bound for two degrees, completing
+Theorem~\ref{thm:gens}.
+
+\subsection{When all linear forms annihilate the module}
+Suppose now \(\mm N=0\), still with \(E\) nonsplit.
+The fixed cases have already been excluded by \(\dim N_{-1}\ge2p-b>0\),
+since all generators there have degree \(-2\). For every \(x\)
+we have \(B_-=N\), and \eqref{eq:restr1} gives a graded surjection
+\begin{equation}\label{eq:quot}
+ W\twoheadrightarrow\Sym^2_k(N(-1)).
+\end{equation}
+We use this extra information first for \(\delta\ge3\).
+Put \(t_0=2d+2,\ \mathcal D=t_0+\{0,\delta,2\delta\}\).
+The target of \eqref{eq:quot} is supported in \(\mathcal D\).
+In \(V_J\) the duals of the top-top, mixed and bottom-bottom
+parts of the one-letter term of \eqref{eq:diag} have respective
+degree sets contained in
+\(\mathcal D+2,\ \mathcal D+1,\ \mathcal D\).
+Indeed one subtracts both input degrees and the letter degree from
+\(-5-2c\). The decomposition passes to homology because distinct
+types map to separate types under each differential.
+For \(\delta\ge3\) the sets are disjoint, so
+\[
+ D_B+K_0\ge\binom{p+1}2 .
+\]
+Adding \(\mathcal B\) and subtracting \(p(11-p)/2\) gives
+\(0,2,15,24\) for \(p=4,5,6,7\), respectively.
+By \eqref{eq:losses} only \(p=4\) remains, with \(D_T=4\) on
+every hyperplane.
+
+To see why a fixed hyperplane does not suffice, a pair of two-spaces
+can admit four independent cross entries. We show that some hyperplane
+loses a direction. Write \(V_6=\whS_1\) in this paragraph.
+For any class \(u\in\HH3E\), take a \v Cech cycle \(z_u\) and
+primitives \(b_x\), linear in \(x\in V_6\), with
+\(\partial b_x=xz_u\). These exist by duality and \(\mm N=0\),
+by first choosing primitives on a basis. On \(H_x\) the restriction
+of \(b_x\) lifts \(u\) with the shift in \eqref{eq:restr2}.
+Its product with \(y\) is the restriction of the cycle
+\[
+ yb_x-xb_y .
+\]
+The class in \(N\) is independent of the primitives since all linear
+forms kill \(N\). Adding a boundary to \(z_u\) changes the primitives
+by corresponding multiples, which cancel. The ambient affine cover
+restricts to affine or empty intersections. The pairing identifying
+the quotient with the dual of \(N\) agrees with the ambient pairing
+up to a common scalar. Indeed the boundary of a lift times a restricted
+cycle is its boundary times the cycle, and the connecting map from
+\(H^4(\OO_{H_x}(-5))\) to \(H^5(\OO_X(-6))\) is an isomorphism.
+Products on lifts are unchanged by adding bottom entries.
+
+Thus the four entries of the two-by-two cross block are contractions
+at \(x\) of four alternating forms on \(V_6\). The other block is
+determined by skewness. Some nontrivial combination is singular.
+A dependence suffices, and otherwise the determinant is homogeneous
+of positive degree on the coefficient space and has a projective
+zero over \(k\), as seen on a projective line. Choose \(x\ne0\)
+in its kernel. On \(V_6/kx\) the cross action span has dimension
+at most three, so two independent letters act by zero. Their pair
+kills a nonzero within-block input of \(d_{++}\) in each of the two
+blocks. Both within-block lower bounds in \eqref{eq:blocks} were
+zero, and the cross lower bound was four. Now \(D_T\ge6\), a
+contradiction.
+
+\subsection{The gap of two}
+Here \(c=0,\ d=-3\), with dimensions \(b',a,a,b'\) of \(L\)
+at \(-4,-3,-2,-1\). We have \(H^0(F(-2))=0\) and \(M_t=0\)
+below \(-2\). From \eqref{eq:restr1}, \(h^1(F(-2))\ge a\), whence
+\[
+ b(b+1)/12=a-h^1(F(-2))\le0 .
+\]
+Thus \(b=0\) or \(-1\). At twist zero \(L_0=0\) and the third
+and fourth cohomology vanish by duality. Hence \(h^0(F)\ge P_4(0)\),
+which is \(2\) or \(5\). Two sections with nonzero determinant split
+\(F\). Otherwise two independent sections are rationally proportional,
+so some section has a divisorial zero by normality. Dividing out
+this divisor gives a section of \(F(-1)\) with no divisorial zeros
+since \(H^0(F(-2))=0\).
+
+If its zero scheme \(Z\) is nonempty it is a local complete
+intersection of pure codimension two. Indeed the two local equations
+have no common divisorial factor and form a regular sequence in the
+regular local ring. The Koszul sequence and \eqref{eq:rr} give
+\begin{align*}
+ 0\to\OO(2)\to F(1)\to\OO\to\OO_Z\to0,\\
+ \chi(\OO_Z(t))=\binom{t+4}4+\binom{t+6}4-P_4(t+1)
+               =(b+1)\binom{t+4}2 .
+\end{align*}
+For \(b=-1\) the eventual Hilbert function is zero. For \(b=0\)
+there must be a plane component of generic multiplicity one.
+Indeed the leading coefficient is the sum of component degrees
+times generic lengths divided by \(2!\), as follows by filtering
+the coordinate ring by shifted homogeneous prime quotients and
+localizing at the minimal primes. Such a filtration is obtained by
+successively choosing a homogeneous element with maximal annihilator,
+which is prime by testing homogeneous products. A degree-one integral
+component is a plane since a finite linear projection onto
+\(\PP^2\) has degree one and is an isomorphism by normality, with the hyperplane
+class pulling back to the hyperplane class. For the degree assertion
+one may choose parameters by homogeneous linear normalization,
+making a homogeneous relation monic in one variable at each step.
+A basis over the fraction field of the parameter ring spans a free
+submodule with torsion quotient of lower Hilbert degree, so the
+leading coefficient gives the generic rank.
+
+At the generic point of the plane the local equations generate its
+ideal since the multiplicity is one. Their conormal map
+\(F(1)|_{\PP^2}\to\OO_{\PP^2}(-1)^2\) would have generically
+nonzero determinant in \(H^0(\OO_{\PP^2}(-4))=0\). If the section
+is nowhere zero, the quotient is a line and the extension splits by
+line cohomology. This excludes the last gap.
+
+We have proved \(\mm N\ne0\) for nonsplit \(E\). Some multiplication
+therefore has positive rank, and its quotient has length at least
+four. Hence \(\ell N\ge5\). Every multiplication by a nonzero linear
+form has rank at most \(\ell N-4\). Together with \eqref{eq:flag}
+this proves Theorem~\ref{thm:split}.
+
+\section{Stable restrictions and the first Chern pairs}\label{sec:stable}
+
+We give a proof of the stable bounds independent of the small-Chern
+classification. The short-length exclusions now supply shortcuts.
+We retain the direct monad calculations because they distinguish the
+possible multiplication maps and locate the obstruction in the
+exceptional cohomology table.
+
+\subsection{Stable and exceptional hyperplanes}
+For a normalized rank-two bundle \(D\), slope stability is equivalent
+to \(H^0(D)=0\). Indeed a destabilizing rank-one subsheaf has double
+dual \(\OO(s)\), \(s\ge0\), and its map to \(D\) extends across
+codimension two by local freeness and normality. Conversely a section
+gives a destabilizing subsheaf. A nonzero section of \(D(-s)\) for
+maximal \(s\) has no divisorial zeros and gives a saturated line,
+since the rank-one quotient is locally an ideal times a line.
+
+\begin{lemma}\label{lem:restriction}
+Let \(D\) be stable normalized of rank two on \(\PP^n\), \(n\ge3\).
+Then \(b>0\). For \(n\ge4\) the general hyperplane restriction is
+stable and the nonstable hyperplanes form a locus of dimension at
+most one. For \(n=3\) the general plane restriction is stable if
+\(c=-1\) or \(b>1\).
+\end{lemma}
+\begin{proof}
+Suppose a general hyperplane restriction is nonstable. On an open
+part of the dual space the top degree \(s\ge0\) of a section is
+constant and one can choose a nonzero such section algebraically
+after shrinking. Indeed an embedding into a sum of lines bounds \(s\)
+above and cohomology and base change give a bundle of sections on
+the constant-dimension locus. Maximality gives saturation.
+
+On the incidence of pairs \((x,H)\), differentiate the chosen section
+in directions varying \(H\) through fixed \(x\), in frames pulled
+back from \(x\), and wedge with the section. Rescaling the section
+multiplies the wedge by the square of the scalar. On a fixed \(H\)
+the relative tangent bundle for these variations is
+\(\Omega_H^1(1)\) up to a constant line, by the kernel of evaluation
+of the linear forms on \(H\). Thus the wedge is a section of
+\[
+ T_H(-1)\otimes\OO_H(c-2s)
+\]
+vanishing scheme-theoretically on the original zero scheme.
+It is nonzero on a general member. Otherwise the rational coordinate
+of the chosen line would have zero differential along the general
+projective-space fiber over \(x\), hence be constant there in
+characteristic zero. The descended rational line has saturation
+\(\OO(l)\subset D\) with \(l<0\). On a general hyperplane this
+remains saturated, since its zeros have codimension at least two,
+forcing \(l=s\), a contradiction.
+
+By the tangent Euler sequence, for \(\dim H\ge2\) there are no
+such sections if \(c-2s<0\). For \(c=s=0\) a nonzero section
+of \(T_H(-1)\) is the projection of a constant vector and vanishes
+at one reduced point. An empty zero scheme for the original section
+would split the restriction and then \(D\). A nonempty one is pure
+of codimension two, impossible in dimension at least three and
+necessarily of length \(b=1\) on a plane. This proves the assertions
+about general restrictions. To see positivity descend to a stable
+three-space restriction. On a stable plane section \(H^0=H^2=0\),
+so \(P_2(0)\le0\) gives \(b\ge2\) for \(c=0\) and \(b\ge1\)
+for \(c=-1\). The other plane case just gave \(b=1\).
+
+For the dimension assertion suppose an irreducible closed family
+of dimension at least two is contained in the nonstable locus,
+which is closed by semicontinuity. Choose top sections on a dense
+open as above. On the intersection of two distinct members their
+wedge vanishes, since it has negative degree or is constant and a
+nonzero constant would trivialize the restriction with \(b>0\)
+on a space of dimension at least two. The incidence dominates
+\(\PP^n\), since every dual hyperplane meets the family. For a general
+\(x\) all nonzero evaluations define the same line. This gives a
+rational line over the base, since the closure of the image in
+\(\PP(D)\) has one geometric point in a general fiber and is
+birational to the base in characteristic zero. Its saturation again
+has degree \(l<0\). A codimension-two component of its zeros could
+produce a divisor on a member only if contained in that member.
+Hyperplanes containing a fixed such component form at most a pencil.
+Thus on a general member the two saturated lines coincide, again
+forcing \(l=s\).
+\end{proof}
+
+\subsection{The negative spectrum on three-space}
+By Proposition~\ref{prop:periods}, the only positive classes below
+the stable bounds in Theorem~\ref{thm:bounds} are \((0,3)\) and
+\((-1,4)\). Let \(F_3\) be stable normalized on \(\PP^3\) of either
+class. Put \(u_t=h^1(F_3(t))\). On a general plane \(P\),
+\(D=F_3|_P\) is stable by Lemma~\ref{lem:restriction}.
+For \(t\le-1\) the plane equation acts injectively from
+\(H^1(F_3(t-1))\) to \(H^1(F_3(t))\). Thus \(e_t=u_t-u_{t-1}\)
+is the dimension of the restriction image \(W_t\subset H^1(D(t))\).
+Linear forms on \(P\) carry \(W_t\) to \(W_{t+1}\).
+For \(t\le-2\) every nonzero vector has at least two independent
+products. If two independent forms killed it, their Koszul sequence
+\[
+ 0\to D(t)\to D(t+1)^2\to D(t+2)\otimes I_{\rm point}\to0
+\]
+would contradict \(H^0(D(t+2))=0\).
+
+For \((0,3)\), duality and \eqref{eq:rr} give
+\(u_{-1}-u_{-3}=e_{-1}+e_{-2}=3\).
+If \(e_{-2}\ge2\), the product bound contradicts \(e_{-1}\le1\).
+Hence \(e_{-2}\le1\) and the same bound gives \(e_{-3}=0\) and
+successively all earlier differences zero. Since the modules have
+finite length, \(u_{-3}=0,\ u_{-2}\le1,\ u_{-1}=3\).
+
+For \((-1,4)\) we get \(e_{-1}=2\). Put
+\(U'=H^1(D(-2)),\ Y'=H^1(D(-1))\) of dimensions three and four
+by plane Riemann--Roch and stability. The form on \(Y'\) is
+perfect symmetric because both the cup and determinant signs are
+negative. The plane \(W'=W_{-1}\) is isotropic as the product
+restricts from \(H^2(\PP^3,\OO(-3))=0\). Thus \(W'=(W')^\perp\).
+For a plane linear form \(x\) let \(M_x:U'\to Y'\) be multiplication.
+A general \(M_x\) is injective. Indeed a positive top subline of
+degree \(s\) on a general line would give by the same incidence
+derivative and descent argument a nonzero section of
+\(T_{\PP^1}(-1-1-2s)=\OO(-2s)\), impossible.
+Thus \(H^0(D|_{\PP^1}(-1))=0\) for a general line, as required.
+
+If \(W_{-2}\) contained a two-space \(U''\), put
+\(A_x=M_x|_{U''}:U''\to W'\). For \(v\ne0\) in \(U''\) the
+vectors \(A_xv\) span \(W'\) by the product bound. The annihilator
+of the space of matrices \(A_x\) therefore contains no nonzero
+rank-one tensor. Its dimension is at most one since every projective
+line meets the determinant quadric, and is at least one since \(x\)
+ranges over a three-space. Its defining tensor is invertible.
+Choose bases making its equation equality of off-diagonal entries,
+then choose the forms so that
+\[
+ A_1=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+ A_2=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ A_3=\begin{pmatrix}0&0\\0&1\end{pmatrix}.
+\]
+For arbitrary \(v\in U'\) set \(N_i=\langle M_i v,-\rangle|_{W'}\).
+Balance and commutation of products give \(N_i A_j=N_j A_i\).
+Writing \(N_i=(a_i,b_i)\), pair \(1,3\) gives \(b_1=a_3=0\),
+pair \(1,2\) gives \(a_2=b_1,\ a_1=0\), and pair \(2,3\) gives
+\(b_3=0,\ b_2=a_3\). Thus every product of \(U'\) lies in
+\((W')^\perp=W'\), contradicting general injectivity. This proves
+\(e_{-2}\le1\) and again all earlier differences vanish.
+
+In the convention \(u_t=\sum_i\max(0,k_i+t+2)\) for \(t\le-1\),
+with reflection \(k\mapsto c-k\), the resulting possible lists are
+\begin{equation}\label{eq:spectra}
+ \begin{array}{c|cc|c}
+ (c,b)&u_{-2}=0&u_{-2}=1&u_{-1}\\\midrule
+ (0,3)&0,0,0&-1,0,1&3\\
+ (-1,4)&-1,-1,0,0&-2,-1,0,1&2+u_{-2}.
+ \end{array}
+\end{equation}
+Indeed \(e_t\) counts entries at least \(-t-1\), determining the
+nonnegative entries, and reflection supplies the others. This is
+a description of the negative cohomology just proved. No general
+realizability assertion for numerical spectra is needed.
+
+\subsection{Passing to four-space}
+Let \(F\) be stable on \(H\) in either case, \(v=h^1(F(-2))\).
+For every equation \(y\) with stable restriction \(F_3\), restriction
+in successive twists starting below the supports gives
+\begin{equation}\label{eq:kernel}
+ M_t=0\ (t\le-3),\qquad 0\le v\le u_{-2}\le1,\qquad
+ \dim\ker(y:L_{-3}\to L_{-2})=u_{-2}-v .
+\end{equation}
+Also \(y:L_{t-1}\to L_t\) is injective for \(t\le-3\), since
+\(u_t=0\). Bad equations form a locus of dimension at most one
+by Lemma~\ref{lem:restriction}.
+
+\paragraph{The pair \((0,3)\).}
+Duality and \(P_4(-2)=1\) give \(\dim L_{-2}=\dim L_{-3}=1+v\).
+The map \(L_{-3}\to L_{-2}=L_{-3}^\vee\) is alternating by balance.
+For \(v=1\) it is a two-by-two skew matrix of linear forms,
+zero on at least a projective three-space, contradicting
+\eqref{eq:kernel}. For \(v=0\) it vanishes identically, so
+\(u_{-2}=1\) for every stable restriction. A nonzero element in
+\(L_{-4}\) would be killed on its way to the one-space \(L_{-3}\)
+by at least a projective three-space of forms. Thus \(L_{-4}=0\),
+and injectivity and duality give just one copy of \(k\) in each
+of degrees \(-3,-2\), with zero action.
+
+This already contradicts Theorem~\ref{thm:ci}. Here is the direct
+column obstruction. We have \(B=B_0\oplus B_0(1)\) plus lines.
+Exactly two summands of \(C\) are \(\OO(1)\), by \(P_4(-1)=-2\),
+the support of \(L\) and \(M_t=0\) for \(t\le-2\).
+All others are \(\OO\) by the generator window. No line in \(B\)
+can have degree at least one. It would be killed by \(\beta\) by
+minimality and map to zero in \(F\) by stability, hence factor
+through \(A\). Projection onto that line would split off a component
+of \(\alpha\), contrary to minimality. The dual monad gives the
+opposite inequality, so all lines are trivial. By rank the number
+\(a_0\) of trivial summands of \(C\) is at least three.
+
+The \(a_0\) corresponding columns of \(A\) land only in \(B_0(1)\)
+since \(H^0(B_0)=0\) and scalar entries are forbidden.
+They give a space of bivectors all of whose nonzero members have rank
+four, since rank two gives a vanishing at a point in the support.
+A row from \(B_0(1)\) to \(\OO(1)\) gives a bivector \(w\).
+Zero composite gives \(w\wedge a=0\) for each column bivector \(a\),
+by evaluation modulo each line. If \(w\) has rank four on a
+four-space \(T\), wedging with \(w\) is injective on \(T\) in
+exterior degree one by a symplectic basis. Thus \(a\in\extp^2 T\),
+where any pencil meets the Pfaffian quadric. If \(w\) has rank
+two on a two-space \(T\), then \(a\in T\wedge V\). Its image
+in \(T\otimes(V/T)\) must have matrix rank two, since a term
+in \(\extp^2T\) added to a rank-one lift remains decomposable.
+The image would contain a projective plane avoiding the rank-at-most-one
+locus of codimension two in the space of two-by-three matrices.
+This is impossible by projective dimension. Thus \(w=0\).
+There is no map \(B_0(1)\to\OO\) either. The column space avoids
+\(\Gr(2,5)\) of dimension six in \(\PP^9\), so \(a_0-1<3\).
+Now \(\beta\) kills \(B_0(1)\), giving \(h^0(K)\ge10\) whereas
+\(h^0(A)=a_0\le3\), contrary to stability. This excludes \((0,3)\)
+already on four-space.
+
+\paragraph{The pair \((-1,4)\).}
+Here \(P_4(-1)=0,\ P_4(-2)=2\). By \eqref{eq:kernel} and duality,
+\[
+ m:=\dim L_{-3}=h^1(F(-1)),\qquad \dim L_{-2}=2+2v .
+\]
+Write \(T_y:L_{-3}\to L_{-2}\) for multiplication.
+The latter space has a perfect alternating form, and the products
+of a fixed element \(w\) span an isotropic subspace. Indeed
+\(\langle yw,y'w\rangle\) is unchanged by interchanging the forms
+by balance, and changes sign by alternation. If \(v=1\), injection
+on first cohomology gives \(m\ge1\). Products of \(w\ne0\) then
+span at most a two-space. Their vanishing on a projective space
+of dimension at least two contradicts the injectivity in
+\eqref{eq:kernel} for all stable restrictions. Thus \(v=0\).
+
+Now each \(w\) has products in at most a line. If \(T_{y_0}\)
+has rank two, every \(T_y\) is proportional to it. Compare two
+vectors with independent images and their sum, then add each kernel
+vector to both to see it maps to zero. All maps would vanish on a
+projective three-space, impossible by \eqref{eq:kernel} for \(m\ge2\).
+Otherwise the ranks are at most one, so \(m\le2\).
+If \(m=2\), any two nonzero maps have the same image line by choosing
+a vector outside their two kernels. All maps then vanish on at least
+a projective plane, again impossible. Hence \(m\le1\).
+As in the preceding case \(L_{-4}=0\) by injectivity into a space
+of dimension at most one. This proves
+\begin{equation}\label{eq:oddtable}
+ \begin{gathered}
+ M_t=0\ (t\le-2),\qquad \dim M_{-1}=m\le1,\\
+ (\dim L_{-3},\dim L_{-2},\dim L_{-1})=(m,2,m),\qquad
+ L_t=0\text{ otherwise}.
+ \end{gathered}
+\end{equation}
+In particular \(m=1\) is excluded by the length-four theorem,
+while \(m=0\) gives the single-twist obstruction to extension.
+We next give an independent check of the remaining five-space
+calculation retaining both formal possibilities in \eqref{eq:oddtable}.
+
+\subsection{The Beilinson obstruction}
+Suppose \(E\) stable of class \((-1,4)\) on \(X\).
+Restriction to any stable hyperplane and \eqref{eq:oddtable} give
+\((M_X)_t=0\) for \(t\le-2\), \(N_t=0\) for \(t\le-4\), and
+\(\dim N_{-3}=s\le1\). By duality and \(P_5(-2)=1\),
+\(\dim N_{-2}=1+s\). For \(s=1\), multiplication from \(N_{-3}\)
+to \(N_{-2}\) must be injective for every stable restriction.
+It vanishes on at least a projective three-space in the dual
+\(\PP^5\), contradicting Lemma~\ref{lem:restriction}. Thus \(s=0\).
+
+Similarly \(a=h^1(E(-1))\le1\) and \(P_5(-1)=1\) gives
+\(\dim N_{-1}=1+a\). For \(a=1\), the injection from
+\(H^1(E(-1))\) to \(H^1(F(-1))\) is an isomorphism for every
+stable restriction by \eqref{eq:oddtable}. Multiplication
+\(N_{-2}\to N_{-1}\) would be injective there, impossible for
+the same reason. Hence \(a=0\). Multiplication \(N_{-1}\to N_0\)
+is surjective for every stable restriction since \(L_0=0\).
+Its source is one-dimensional, so if the target were nonzero
+the scalar map would vanish on a projective hyperplane, impossible.
+Thus \(N_0=0\) and surjectivity gives \(N_t=0\) for \(t>0\).
+We obtain \(h^1(E)=4\) from \(P_5(0)=-4\).
+The scalar multiplication \(N_{-2}\to N_{-1}\) must vanish
+identically. Otherwise it is injective for a general hyperplane,
+forcing \(m=0\) by \eqref{eq:restr1} since \(a=0\). The single-twist
+case of Theorem~\ref{thm:ci} excludes this.
+
+For clarity, the Beilinson complex \cite{Bei} uses the terms
+\[
+ H^q(E(p))\otimes U_{-p},\qquad -n\le p\le0,
+\]
+grouped by \(p+q\). On the product of two projective spaces the
+map from the first tautological line to the second quotient vanishes
+regularly along the diagonal, since in a common affine chart its
+equations are the coordinate differences. Its Koszul resolution
+has terms \(\OO(p)\boxtimes U_{-p}\). Tensor on the first factor
+with \(E\) and project using the affine \v Cech cover of that
+factor. Split the vertical complexes of vector spaces into cohomology
+and contractible pairs. With vertical differential \(\partial\),
+signed horizontal differential \(d\), and contraction \(h\) satisfying
+\(\partial h+h\partial=1-i\pi\) for cohomology inclusion and
+projection \(i,\pi\), elimination gives
+\(\pi d(1+hd)^{-1}i\). Indeed a lifted representative corrected
+along the contractible pairs solves \(v=i(u)-hdv\), and projection
+of its differential gives this formula. The inverse is a finite
+geometric sum since \(d\) advances columns. This cancels the
+invertible blocks without changing cohomology, which is \(E\) in
+total degree zero. Components moving one column are precisely the
+induced multiplication maps.
+
+The entire table of dimensions follows by stability and duality
+from the values above.
+\[
+\begin{array}{c|rrrrrr}
+ q\backslash p&-5&-4&-3&-2&-1&0\\\midrule
+ 5&0&0&0&0&0&0\\
+ 4&4&0&0&0&0&0\\
+ 3&0&1&1&0&0&0\\
+ 2&0&0&0&1&1&0\\
+ 1&0&0&0&0&0&4\\
+ 0&0&0&0&0&0&0
+\end{array}
+\]
+Thus on \(X=\PP(V)\), now \(\dim V=6\), we obtain
+\begin{equation}\label{eq:beil}
+ 4\OO(-1)\oplus U_4\longrightarrow U_3\oplus U_2
+                     \longrightarrow U_1\oplus4\OO
+\end{equation}
+of ranks \(9,20,9\), with \(U_4\to U_3\) and \(U_2\to U_1\)
+zero by the scalar vanishing and its dual. Local freeness gives
+a subbundle on the left and surjectivity on the right.
+
+By \eqref{eq:hom} the fiberwise injection \(U_4\to U_2\) is
+contraction by \(\eta\in\extp^2 V\). If its rank were at most
+four, projecting along a line of its support would give rank at
+most two, with the zero case immediate. In the five-dimensional
+quotient contraction by a decomposable bivector on four-forms has
+rank at most \(\binom32=3<5\). Thus \(\eta\) has rank six.
+In a symplectic basis it is \(e_{12}+e_{34}+e_{56}\).
+Wedging by it maps \(\extp^2 V\) isomorphically to \(\extp^4 V\).
+It is a signed permutation on the twelve mixed pairs, and on the
+three paired terms the matrix has, up to ordering, zeros on the
+diagonal and ones off the diagonal, of determinant two.
+Each component \(U_2\to\OO\) is a bivector whose wedge with
+\(\eta\) vanishes by \eqref{eq:beil} and \eqref{eq:hom}.
+Thus these components vanish as well. The remaining \(U_3\)
+would surject onto \(U_1\oplus4\OO\) with a line kernel, but
+\[
+ \ch U_3-\ch U_1-4
+ =(20-15e^\xi+6e^{2\xi}-e^{3\xi})-(6-e^\xi)-4
+ =1-5\xi+\tfrac12\xi^2+\cdots .
+\]
+A line with first Chern class \(-5\) has quadratic coefficient
+\(25/2\). This contradiction completes the classification-free
+Chern class argument.
+
+\subsection{Two consequences for sparse cohomology}
+\begin{cor}\label{cor:adjstable}
+There is no stable rank-two \(F\) on \(H\) with \(\mm L=0\)
+and \(L\) supported in exactly two consecutive twists. In particular
+this excludes stable cohomology of a monad with line ends and middle
+a sum of lines and copies of \(B_0\) in two consecutive twists,
+both present.
+\end{cor}
+\begin{proof}
+Theorem~\ref{thm:ci} gives the assertion even without stability.
+For a numerical proof in the stable case normalize to \(c=0\)
+and degrees \(-3,-2\) with common dimension \(m>0\) by duality.
+The middle has \(m\) copies each of \(B_0,B_0(1)\), and possibly
+lines. The generator window gives degrees in \(\{-1,0\}\).
+Equivalently in the notation of Remark~\ref{rem:single},
+a negative \(q'\) requires a line of degree at most \(q'-1\).
+Its dual of degree at least \(1-q'\) must map nontrivially to
+the right by stability and minimality, so \(p'\ge2-q'\).
+The two terms in \eqref{eq:genbound} vanish below \(-2\) and
+\(q'-3\), respectively, by \eqref{eq:flip} and the support of \(L\).
+If \(p'\ge2\), then \(-2p'<q'-3\) whether \(q'\ge0\) or
+\(p'\ge2-q'\), a contradiction at the least pair sum. Hence
+\(0\le q'\le p'\le1\). By
+\eqref{eq:p4}, stability and duality,
+\[
+ m=b(b+1)/12,\qquad h^1(F(-1))=b-m,\qquad h^1(F)=3b-m-2 .
+\]
+Counting ranks and possible generators gives
+\(6m-1\le r\le4b-2m-2\), hence \(8m\le4b-1\), impossible
+for \(b\ge5\). The only smaller positive residue is \(b=3\),
+already excluded. The monad assertion follows by its end sequences.
+\end{proof}
+
+For a stable hyperplane restriction, stability holds upstairs since
+a saturated destabilizing section cannot vanish along a divisor.
+When \(c=0\), the two groups at \(-2,-3\) each have dimension
+at least \(b(b+1)/12\ge6\) by \eqref{eq:p4} and duality, since
+the outer rows vanish. When \(c=-1\), the central group has
+dimension at least \(b(b+2)/12\ge4\) and the two at \(-3,-1\)
+each have dimension at least \(b(b-4)/12\ge1\). This proves the
+bounds \(12,6\) in Theorem~\ref{thm:bounds}. In fact
+\eqref{eq:restr2} and Theorem~\ref{thm:split} give at least eight
+on every hyperplane regardless of stability. In particular a stable
+bundle with fewer than six dimensions of middle cohomology cannot
+extend.
+
+\section{Nonstable sections and regularity}\label{sec:reg}
+
+\subsection{The zero scheme of a maximal section}
+Let \(E\) be normalized, nonstable and nonsplit on \(X\).
+Choose maximal \(s\ge0\) with \(H^0(E(-s))\ne0\). Removing any
+divisorial zero would increase \(s\). The section thus gives
+\begin{equation}\label{eq:zero}
+ 0\to\OO(s)\to E\to I_Z(c-s)\to0,\qquad
+ e:=\deg Z=b+s^2-cs,\qquad \omega_Z=\OO_Z(c-2s-6).
+\end{equation}
+An empty zero scheme would split the extension by line cohomology.
+Otherwise its local defining pair is regular, and the two formulas
+follow from the top class of \(E(-s)\) and the dual Koszul resolution
+for adjunction.
+
+At least one component is generically nonreduced. Indeed a generically
+reduced local complete intersection is reduced since it has no
+embedded associated primes. Two general hyperplane cuts then give
+a reduced Gorenstein curve \(C\). At each step Bertini on the smooth
+locus and proper intersection with the smaller singular locus give
+generic reducedness, and regular slicing preserves the Cohen--Macaulay
+property. Adjunction gives \(\omega_C=\OO_C(c-2s-4)\), so
+\[
+ -2\chi(\OO_C)=\deg\omega_C=(c-2s-4)\deg C .
+\]
+The first equality follows by curve duality and the formula for
+degree as the difference of Euler characteristics. Each connected
+component of a reduced projective curve has only constant functions
+and positive degree. Hence \(\chi(\OO_C)\le h^0(\OO_C)\le\deg C\),
+a contradiction.
+
+\begin{lemma}\label{lem:low}
+The degree \(e\) in \eqref{eq:zero} is at least five.
+\end{lemma}
+\begin{proof}
+Suppose first \(e\le3\). The component degree formula and generic
+nonreducedness force a linear three-space \(\Pi\) of multiplicity
+at least two. For any linear three-space in \(Z\), differentiation
+of the section induces
+\[
+ \OO_\Pi(1)^2=N_{\Pi/X}\longrightarrow E(-s)|_\Pi .
+\]
+Its determinant has degree \(c-2s-2<0\), so it cannot have rank
+two generically as required on a component of multiplicity one.
+This rules out a remaining component, which could only be another
+linear three-space of multiplicity one. Thus the support is \(\Pi\).
+
+The derivative cannot have rank zero at a point of \(\Pi\).
+Restrict to a complementary plane meeting \(\Pi\) just there.
+The restricted zero scheme has length \(e\) by the top class,
+but two equations in the square of the maximal ideal at a smooth
+surface point have colength at least four if finite. The first
+three graded pieces have dimensions at least \(1,2,3-2\).
+The derivative therefore has constant rank one. Its line image
+is a quotient of \(\OO_\Pi(1)^2\) of degree \(a\ge1\), with line
+quotient in \(E(-s)|_\Pi\), giving \(e=a(c-2s-a)<0\).
+
+Now suppose \(e=4\). The derivative may have rank-zero points,
+so we keep track of the whole algebra of a finite projection.
+Project from a general disjoint line to get
+\(\pi:Z\to\PP^3\) with \(\pi^*\OO(1)=\OO_Z(1)\). Such lines exist
+by incidence dimension, and positive-dimensional fibers would
+contradict ampleness, so the proper map is finite.
+The algebra \(\mathcal T=\pi_*\OO_Z\) is locally free of rank four.
+The three local parameters at a closed base point form a system
+of parameters at each point above it, hence a regular sequence by
+Cohen--Macaulayness. The Koszul complex gives zero first Tor with
+the residue field, so the kernel of a minimal free presentation
+vanishes by Nakayama. The leading Hilbert coefficient gives the rank.
+
+Put \(\lambda=2+2s-c\). There is a perfect symmetric pairing
+\[
+ \mathcal T\otimes\mathcal T\longrightarrow\OO_{\PP^3}(\lambda)
+\]
+factoring through multiplication. Indeed for every \(t\) duality
+and finiteness give
+\begin{align*}
+ H^0(\mathcal T^\vee(t))
+ &=H^3(\mathcal T(-4-t))^\vee
+ =H^3(\OO_Z(-4-t))^\vee\\
+ &=H^0(\omega_Z(4+t))=H^0(\mathcal T(t-\lambda)).
+\end{align*}
+These identifications commute with multiplication by sections
+of every \(\OO_Z(j)\) by functoriality of duality. Sheafifying
+gives \(\mathcal T^\vee=\mathcal T(-\lambda)\) as
+\(\mathcal T\)-modules, since high twists are generated by sections.
+The functional associated with the unit under
+\(\mathcal T\simeq\mathcal T^\vee(\lambda)\) evaluates products
+to give the pairing.
+
+If \(Z\) contains a three-plane \(\Pi\), it has multiplicity at
+least two by the determinant argument above. Projection is a linear
+isomorphism there. Let \(\mathcal J\) be the kernel of the resulting
+algebra quotient \(\mathcal T\to\OO\).
+Then \(\mathcal J^\perp=\OO(\lambda)\subset\mathcal J\).
+Indeed \(\mathcal J^\perp\) annihilates \(\mathcal J\) by associativity
+and perfection. Over the generic point the factor for \(\Pi\)
+is a nonfield local Artin algebra, and the annihilator of its
+nonzero maximal ideal lies inside that ideal. On the other factors
+\(\mathcal J\) is the whole algebra. Thus the inclusion holds
+generically and hence everywhere. It is a subbundle inclusion since
+\(\mathcal J^\perp\) is a subbundle of \(\mathcal T\).
+
+The bundle \(\mathcal J/\mathcal J^\perp\) has rank two and a
+perfect symmetric form valued in \(\OO(\lambda)\). Its isotropic
+lines form a finite \'etale double cover of \(\PP^3\), since each
+fiber has two simple roots. Such a cover splits algebraically.
+The trace decomposition of its algebra is \(\OO\oplus\mathcal L\)
+with \(\mathcal L\) a line and multiplication
+\(\mathcal L^{\otimes2}\simeq\OO\), as seen on every geometric
+fiber. The Picard group is torsion-free and a nonzero constant has
+a square root in \(k\). Thus the two isotropic lines give subbundles
+spanning each fiber. Extensions of line bundles on \(\PP^3\)
+split, so \(\mathcal J\) and then \(\mathcal T\) split.
+
+If there is no linear component, generic nonreducedness and degree
+four force one component of degree two and multiplicity two.
+Its reduction \(Q\) is an integral quadric in a four-space.
+Indeed successive general hyperplanes cut an integral surface and
+then an integral curve by Bertini irreducibility for very ample
+systems in dimension at least two. Each restriction loses at most
+one section of \(\OO(1)\), since the kernel consists of constant
+multiples of the equation. On the curve a degree-two line bundle
+has at most three independent sections by evaluation at three
+distinct smooth points. Thus \(h^0(\OO_Q(1))\le5\), and the span
+cannot be a three-space by the degree. Projection on this four-space
+has center a point off the quadric, giving
+\(\pi_*\OO_Q=\OO\oplus\OO(-1)\) by the monic quadratic equation
+in the eliminated coordinate. The kernel
+\(\mathcal J=\ker(\mathcal T\to\pi_*\OO_Q)\) is a rank-two
+subbundle and satisfies \(\mathcal J^2=0\), first in the length-two
+local algebra at the generic point of \(Q\), then everywhere by
+torsion-freeness over the base. Hence \(\mathcal J=\mathcal J^\perp\)
+by perfection and the ranks on fibers. It is the twisted dual of
+the split quotient. Again \(\mathcal T\) splits.
+
+In either case projection gives
+\(\HH1\OO_Z=\HH2\OO_Z=0\).
+From \(0\to I_Z\to\OO\to\OO_Z\to0\) and \eqref{eq:zero} we get
+\(\HH2E=\HH3E=0\), contradicting Theorem~\ref{thm:split}.
+\end{proof}
+
+\subsection{The regularity test}
+For \(D=E\) or \(D=E|_H\) let \(n=5\) or \(4\), respectively.
+Recall that \(r\)-regularity is vanishing of \(H^i(D(r-i))\)
+for \(1\le i\le n\). For bundles this passes to every linear
+restriction by the two adjacent vanishings in the hyperplane
+sequence. For persistence at larger \(r\), argue by induction on
+dimension. The sequence at \(r+1-i\) uses vanishing at \(r-i\) upstairs and
+at \(r+1-i\) on the hyperplane by induction. Likewise \(D(r)\)
+is globally generated, by restricting to a hyperplane through each
+point and lifting sections using \(H^1(D(r-1))=0\), starting on a
+point. Thus \(P_j(r-1;c,b)\) counts sections on any \(j\)-space
+in the chosen space, since \(r-1\ge r-i\) for every \(i\ge1\).
+
+If \(E\) is stable put \(b_{\min}(0)=8,\ b_{\min}(-1)=6\).
+The necessary tests, in addition to the residues in
+Proposition~\ref{prop:periods}, are
+\begin{equation}\label{eq:regstable}
+ b_{\min}(c)\le b\le P_2(r-1;c,0),\qquad
+ P_j(r-1;c,b)\ge0\quad(2\le j\le n).
+\end{equation}
+Indeed \(P_2\) has coefficient \(-1\) on \(b\). Stability of the
+chosen restriction is unnecessary.
+
+For nonstable \(E\), its maximal section remains nonzero on every
+hyperplane since the zeros have codimension two. Wedging with it
+gives a nonzero map \(D(r)\to\OO(r+c-s)\). Global generation
+forces \(s\le r+c\). Equality would give a nonzero constant on
+some global section, splitting off \(\OO\) and forcing splitting
+on \(X\). On general further linear sections in the chosen space
+the original section remains nonzero. Counting its polynomial
+multiples and temporarily using just \(e\ge1\) gives
+\begin{equation}\label{eq:regunstable}
+ \begin{gathered}
+ 0\le s<r+c,\qquad 1-s^2+cs\le b\le P_2(r-1;c,0),\\
+ P_j(r-1;c,b)\ge\binom{r-1+s+j}{j}\qquad(2\le j\le n).
+ \end{gathered}
+\end{equation}
+The following finite table gives all survivors at the last tested
+regularities. The nonstable column records \((b,s,e)\).
+\[
+ \begin{array}{cc|cc|cl}
+ &&\multicolumn{2}{c|}{\text{stable}}&
+   \multicolumn{2}{c}{\text{nonstable}}\\
+ n&c&r&b&r&(b,s,e)\\\midrule
+ 4&0&5&\varnothing&8&(3,0,3),(0,1,1),(3,1,4)\\
+ 4&-1&4&\varnothing&8&(4,0,4),(0,1,2)\\
+ 5&0&6&\varnothing&10&(3,0,3),(0,1,1),(3,1,4)\\
+ 5&-1&6&\varnothing&10&(4,0,4),(0,1,2)
+ \end{array}
+\]
+To obtain the entries, for each indicated \(s\) when present,
+run through the inclusive integer interval for \(b\) in
+\eqref{eq:regstable} or \eqref{eq:regunstable}, keep the allowed
+residues, and compare \eqref{eq:rr} with the stated lower limits in
+increasing \(j\). For example, \(n=4,c=0,r=5\) in the stable
+case gives \(8\le b\le30\). The inequality \(70-6b\ge0\) on
+three-space leaves \(8,11\), for which \(P_4(4)=-22,-80\).
+All nonstable entries contradict Lemma~\ref{lem:low}.
+Persistence of regularity proves Theorem~\ref{thm:bounds}.
+In particular a nonsplit normalized bundle of regularity at most
+five for \(c=0\) or four for \(c=-1\) on \(H\) cannot extend.
+The dependence of \(e=b+s^2-cs\) on \(s\) explains why these
+bounds leave the general nonstable Chern class question unresolved.
+
+\section{Examples and computational verification}\label{sec:checks}
+\subsection{Other monad formats}
+For the linear format on \(X\)
+\[
+ r\OO(-1)\longrightarrow(2r+2)\OO\longrightarrow r\OO(1),
+ \qquad r>0,
+\]
+the fourth coefficient of the virtual total Chern class
+\((1-\xi^2)^{-r}\) is \(r(r+1)/2\), impossible for rank two.
+For a concrete failure at \(r=2\), let \(X_0=(u,v)^t\) be a
+coordinate column in two blocks of three, \(D=\operatorname{diag}(T,T^t)\),
+and take the right matrix with rows \(X_0^t,(DX_0)^t\).
+Multiply its transpose on the left by
+\(J=\left(\begin{smallmatrix}0&I\\-I&0\end{smallmatrix}\right)\)
+to form the left matrix. Skewness of \(J\) and \(JD\) makes the
+composite zero, but an eigenvector \(u\) of \(T\) gives rank drop
+at \([u,0]\). Changing the lower sign in \(J\) gives the nonzero
+first diagonal polynomial \(2u^tv\). The usual single coordinate
+row with alternating adjoint and six middle lines has cohomology
+of rank \(6-1-1=4\).
+
+For \(U_2=\extp^2 Q^\vee\) on \(X\), where \(Q\) is the tautological
+quotient, the exterior Euler terms are \(15\OO,6\OO(1),\OO(2)\).
+A middle term \((U_2\oplus U_2^\vee)^{\oplus r}\) and end terms
+\((10r-1)\OO(\mp d)\) have first Chern class zero and even power
+sums
+\[
+ p_j=2r(2^j-6)-2(10r-1)d^j\qquad (j=2,4).
+\]
+For \(r,d\ge1\), \(p_2\le-(24r-2)\) and \(p_4\le2\).
+Thus \(2p_4-p_2^2<0\), whereas opposite roots require equality
+to zero. This excludes the whole format.
+
+\subsection{Finite checks}
+The standalone script \texttt{verify\_hartshorne\_p5.py} uses
+integer and rational arithmetic. It checks the full residue periods,
+Todd and root evaluations, symmetric and Adams indices on finite
+ranges, and the exterior Euler and tensor signs. It constructs the
+signed diagonal Koszul matrices, checks consecutive products and
+computes ranks by sparse elimination. For example, let \(ij\)
+denote a skew action sending top vector \(i\) to bottom vector \(j\)
+and top vector \(j\) to minus bottom vector \(i\).
+With unused actions zero, some resulting dimensions are
+\[
+ \begin{array}{cl|rrrrr}
+ p&\text{actions}&\ell\extp^2_S L&\ell\Tor_1^-&
+  \rk d_1&\rk d_{++}&\rk d_{+-}\\\midrule
+ 1&0&1&15&0&0&0\\
+ 2&0&6&50&0&0&0\\
+ 2&01&2&30&4&4&12\\
+ 3&01,02&4&47&11&21&26\\
+ 3&01,02,12&4&37&11&27&30\\
+ 4&01,02,03&7&77&21&42&40\\
+ 4&02,13,03+12&7&65&21&44&50\\
+ 4&02,13,03,12&7&58&21&51&50
+ \end{array}
+\]
+The last row illustrates why a length comparison alone can leave
+a four-dimensional top. The script enumerates the 134 lists in
+\eqref{eq:tableblocks}, tests the degree-gap inequalities, and checks
+the two moment systems and alternating column equations. Among
+nondecreasing equation degrees in \([1,9]\) it finds 163 matches
+of the strict sums with a gap and 15 satisfying both lists, nine
+constant and six nonconstant. The symbolic argument treats all degrees.
+
+Further checks include the cyclic monad matrices, quadratic pullback
+presentations with and without a mixed term, pullback Hilbert series
+through \(d=24\), the spectrum and Beilinson tables, and both
+regularity tests. The larger lists of reflected multisets with
+gapless support through \(b=24\) are numerical candidates only.
+Each of 166 named negative controls changes a single datum and
+requires its corresponding diagnostic. The finite checks concern
+the stated arithmetic and matrices. The sheaf arguments, deformation
+criterion and unbounded assertions are proved in the text.
+
+\section*{Author Contributions and Use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+
+\bibitem{BC83}
+E. Ballico and L. Chiantini,
+On smooth subcanonical varieties of codimension 2 in \(\PP^n\), \(n\ge4\),
+\emph{Ann. Mat. Pura Appl.} (4) \textbf{135} (1983), 99--117.
+
+\bibitem{BE}
+W. Barth and G. Elencwajg,
+[On the cohomology of stable algebraic vector bundles on \(\PP_n(\mathbb C)\)]
+(in French), in \emph{Compact analytic varieties} (Nice, 1977),
+Lecture Notes in Math. \textbf{683}, Springer, Berlin, 1978, 1--24.
+
+\bibitem{Bei}
+A. A. Beilinson,
+\href{https://www.mathnet.ru/eng/faa2009}{Coherent sheaves on \(\PP^n\) and problems of linear algebra},
+\emph{Funct. Anal. Appl.} \textbf{12} (1978), no. 3, 214--216.
+
+\bibitem{Chang}
+M.-C. Chang,
+\href{https://doi.org/10.1515/crll.1989.401.101}{Classification of Buchsbaum subvarieties of codimension 2 in projective space},
+\emph{J. Reine Angew. Math.} \textbf{401} (1989), 101--112.
+
+\bibitem{D84}
+W. Decker,
+[The Horrocks--Mumford bundle and the moduli scheme for stable
+rank-two vector bundles over \(\PP^4\) with \(c_1=-1,\ c_2=4\)]
+(in German), \emph{Math. Z.} \textbf{188} (1984), no. 1, 101--110.
+
+\bibitem{D86}
+W. Decker, Stable rank 2 vector bundles with Chern-classes
+\(c_1=-1,\ c_2=4\), \emph{Math. Ann.} \textbf{275} (1986), 481--500.
+
+\bibitem{D90}
+W. Decker,
+\href{https://www.numdam.org/item/CM_1990__76_1-2_7_0/}{Monads and cohomology modules of rank 2 vector bundles},
+\emph{Compositio Math.} \textbf{76} (1990), nos. 1--2, 7--17 (received 19 August 1988).
+
+\bibitem{DS86}
+W. Decker and F.-O. Schreyer,
+On the uniqueness of the Horrocks--Mumford-bundle,
+\emph{Math. Ann.} \textbf{273} (1986), no. 3, 415--443.
+
+\bibitem{DS87}
+W. Decker and F.-O. Schreyer,
+\href{https://doi.org/10.1515/crll.1987.382.215}{Pullbacks of the Horrocks--Mumford bundle},
+\emph{J. Reine Angew. Math.} \textbf{382} (1987), 215--220.
+
+\bibitem{EF02}
+P. Ellia and D. Franco,
+On codimension two subvarieties of \(\PP^4\) and \(\PP^5\),
+\emph{J. Algebraic Geom.} \textbf{11} (2002), no. 3, 513--533.
+
+\bibitem{EFG08}
+P. Ellia, D. Franco and L. Gruson,
+Smooth divisors of projective hypersurfaces,
+\emph{Comment. Math. Helv.} \textbf{83} (2008), no. 2, 371--385.
+
+\bibitem{ES}
+G. Ellingsrud and S. A. Str{\o}mme,
+Stable rank 2 vector bundles on \(\PP^3\) with \(c_1=0\) and \(c_2=3\),
+\emph{Math. Ann.} \textbf{255} (1981), no. 1, 123--135.
+
+\bibitem{EG}
+E. G. Evans, Jr. and P. Griffith,
+\href{https://doi.org/10.2307/1971296}{The syzygy problem},
+\emph{Ann. of Math.} (2) \textbf{114} (1981), no. 2, 323--333.
+
+\bibitem{Flo}
+G. Fl{\o}ystad,
+Monads on projective spaces,
+\emph{Comm. Algebra} \textbf{28} (2000), no. 12, 5503--5516.
+
+\bibitem{Har74}
+R. Hartshorne, Varieties of small codimension in projective space,
+\emph{Bull. Amer. Math. Soc.} \textbf{80} (1974), 1017--1032.
+
+\bibitem{Har78}
+R. Hartshorne, Stable vector bundles of rank 2 on \(\PP^3\),
+\emph{Math. Ann.} \textbf{238} (1978), 229--280.
+
+\bibitem{Har79}
+R. Hartshorne, Algebraic vector bundles on projective spaces:
+a problem list, \emph{Topology} \textbf{18} (1979), no. 2, 117--128.
+
+\bibitem{HS}
+A. Holme and M. Schneider,
+\href{https://doi.org/10.1515/crll.1985.357.205}{A computer aided approach to codimension 2 subvarieties of \(\PP^n\), \(n\ge6\)},
+\emph{J. Reine Angew. Math.} \textbf{357} (1985), 205--220.
+
+\bibitem{Hor}
+G. Horrocks,
+\href{https://doi.org/10.1112/plms/s3-14.4.689}{Vector bundles on the punctured spectrum of a local ring},
+\emph{Proc. London Math. Soc.} (3) \textbf{14} (1964), no. 4, 689--713.
+
+\bibitem{HM}
+G. Horrocks and D. Mumford,
+\href{https://doi.org/10.1016/0040-9383(73)90022-0}{A rank 2 vector bundle on \(\PP^4\) with 15,000 symmetries},
+\emph{Topology} \textbf{12} (1973), no. 1, 63--81.
+
+\bibitem{Hul}
+K. Hulek, Geometry of the Horrocks--Mumford bundle, in
+\emph{Algebraic Geometry, Bowdoin, 1985}, Part 2,
+Proc. Sympos. Pure Math. \textbf{46}, American Mathematical Society,
+Providence, RI, 1987, 69--85.
+
+\bibitem{MR}
+F. Malaspina and A. P. Rao,
+\href{https://doi.org/10.1112/blms.12877}{Rank two bundles on \(\PP^n\) with isolated cohomology},
+\emph{Bull. London Math. Soc.} \textbf{55} (2023), no. 5, 2493--2504.
+
+\bibitem{Man}
+N. Manolache,
+Multiple structures on smooth support,
+\emph{Math. Nachr.} \textbf{167} (1994), 157--202.
+
+\bibitem{KPR02}
+N. Mohan Kumar, C. Peterson and A. P. Rao,
+\href{https://www.math.wustl.edu/~kumar/papers/KPRalggeom.pdf}{Construction of low rank vector bundles on \(\PP^4\) and \(\PP^5\)},
+\emph{J. Algebraic Geom.} \textbf{11} (2002), 203--217.
+
+\bibitem{KPR03}
+N. Mohan Kumar, C. Peterson and A. P. Rao,
+Monads on projective spaces,
+\emph{Manuscripta Math.} \textbf{112} (2003), no. 2, 183--189.
+
+\bibitem{KR}
+N. Mohan Kumar and A. P. Rao,
+\href{https://doi.org/10.1016/S0022-4049(99)00129-2}{Buchsbaum bundles on \(\PP^n\)},
+\emph{J. Pure Appl. Algebra} \textbf{152} (2000), nos. 1--3, 195--199.
+
+\bibitem{OSS}
+C. Okonek, M. Schneider and H. Spindler,
+\emph{Vector Bundles on Complex Projective Spaces},
+Progress in Mathematics \textbf{3}, Birkh{\"a}user, Boston, 1980.
+
+\bibitem{Ran}
+Z. Ran,
+On projective varieties of codimension 2,
+\emph{Invent. Math.} \textbf{73} (1983), no. 2, 333--336.
+
+\bibitem{Rao84}
+A. P. Rao,
+A note on cohomology modules of rank-two bundles,
+\emph{J. Algebra} \textbf{86} (1984), no. 1, 23--34.
+
+\bibitem{Sch79}
+M. Schneider,
+Holomorphic vector bundles on \(\PP_n\),
+\emph{S\'eminaire Bourbaki}, Vol. 1978/79, Exp. 530,
+Lecture Notes in Math. \textbf{770}, Springer, Berlin, 1980, 80--102.
+
+\bibitem{Schw}
+R. L. E. Schwarzenberger,
+The Riemann--Roch theorem for arbitrary varieties, Appendix I to
+F. Hirzebruch, \emph{Topological Methods in Algebraic Geometry},
+3rd ed., Springer, Berlin, 1966, 159--167.
+
+\bibitem{Swi}
+R. M. Switzer,
+Complex 2-plane bundles over complex projective space,
+\emph{Math. Z.} \textbf{168} (1979), no. 3, 275--287.
+
+\bibitem{Tho}
+A. Thomas,
+Almost complex structures on complex projective spaces,
+\emph{Trans. Amer. Math. Soc.} \textbf{193} (1974), 123--132.
+
+\end{thebibliography}
+\end{document}
