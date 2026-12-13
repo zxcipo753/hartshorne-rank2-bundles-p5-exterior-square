@@ -34,7 +34,7 @@ Python 3.8 or later is sufficient. The verifier uses only the standard library.
 python3 -W error -I -B verify_hartshorne_p5.py
 ```
 
-A successful run prints `PASS` and exits with status zero. The checks cover the index periods, functor identities on finite ranges, signed Koszul matrices, generator distributions, complete-intersection degree and column equations, the cyclic monad and sample pullback presentations, spectrum and Beilinson tables, and regularity tests. Each of 166 named negative controls changes a certificate field and tests the resulting diagnostic. The proofs of the geometric statements and infinite ranges are in [the manuscript](main.tex).
+A successful run prints `PASS` and exits with status zero. The checks cover the index periods, functor identities on finite ranges, signed Koszul matrices, generator distributions, complete-intersection degree and column equations, the cyclic monad and sample pullback presentations, spectrum and Beilinson tables, and regularity tests. For 312 independent skew pairs, including the coordinate pencil, the script checks that the projected matrix kills the identity tensor and has rank eight. Each of 167 named negative controls changes a certificate field and tests the resulting diagnostic. The proofs of the geometric statements and infinite ranges are in [the manuscript](main.tex).
 
 ## Citation and license
 

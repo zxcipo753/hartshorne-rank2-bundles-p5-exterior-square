@@ -46,8 +46,9 @@ symmetric square of its first cohomology module in terms of its second
 cohomology module. A graded refinement detects the alternating part of
 self-Tor. We use it to prove that a rank-two bundle on projective five-space
 splits if all linear forms annihilate its second cohomology module.
-We also determine the shape of the monad when the second cohomology on
-four-space is free over a homogeneous Artinian complete intersection.
+On four-space we also determine the shape of the monad when the second
+cohomology module is nonzero and graded free over a homogeneous Artinian
+complete intersection.
 Neither the resulting bundles nor their finite pullbacks extend to
 five-space. This includes pullbacks of the Horrocks--Mumford bundle
 of every polarization degree. We give a classification-free proof of
@@ -134,18 +135,12 @@ following list gives necessary conditions. It makes no existence claim.
 
 \begin{mainthm}[Generator degrees]\label{thm:gens}
 Assume \(E\) is normalized and nonsplit, and \(\mm N=xN\) for some
-\(0\ne x\in\whS_1\). Set \(p=\ell(N/xN)\). Then \(4\le p\le11\),
+\(0\ne x\in\whS_1\). Set \(p=\ell(N/xN)\). Then \(4\le p\le7\),
 and the multiset of minimal generator degrees of \(N\) has one of the
 following forms.
 \begin{enumerate}
-\item All generators have degree \(-2\), \(c=0\), and the possibilities are
-\[
-\begin{array}{cccc}
- b&p&\dim N_{-1}\text{ at least}&\ell N\\ \midrule
- 8&6&4&10\text{ to }27\\
- 11&11&11&22\text{ to }77
-\end{array}
-\]
+\item All generators have degree \(-2\), \(c=0\), and \((b,p)=(8,6)\).
+Then \(\dim N_{-1}\ge4\) and \(10\le\ell N\le27\).
 \item There are two degrees \(d<e\) with \(d+e=-4-c,\ e-d\ge2\).
 Their multiplicities in either order are \((2,2),(2,3),(3,3)\) or
 \((3,4)\). If \(a\) generators have degree \(d\), then
@@ -153,13 +148,27 @@ Their multiplicities in either order are \((2,2),(2,3),(3,3)\) or
 \end{enumerate}
 \end{mainthm}
 
-Over \(\mathbb C\), Switzer's topological divisibility condition
-\(24\mid b^2(b+1)\) for rank-two bundles on \(\PP^5_{\mathbb C}\) with
-\(c=0\) \cite{Swi} excludes \(b=11\) as well as \(b=3\). Thus over
-\(\mathbb C\) the single-degree row leaves only \((b,p)=(8,6)\) and one
-has \(p\le7\); the entry \((11,11)\) is retained in Theorem~\ref{thm:gens}
-as the purely algebraic Hirzebruch--Riemann--Roch survivor over an
-arbitrary algebraically closed field of characteristic zero.
+In the one-degree case the purely algebraic Hirzebruch--Riemann--Roch
+calculation gives two candidates before imposing Switzer's condition.
+\[
+\begin{array}{ccccc}
+ b&p&\dim N_{-1}\text{ at least}&\ell N&\text{Switzer's condition}\\ \midrule
+ 8&6&4&10\text{ to }27&\text{passes}\\
+ 11&11&11&22\text{ to }77&\text{excluded}
+\end{array}
+\]
+For a rank-two bundle on \(\PP^5_{\mathbb C}\) with even \(c\), Switzer's
+condition is \(24\mid\Delta^2(\Delta-1)\), where
+\(\Delta=(c^2-4b)/4\) \cite{Swi,Sch79}. It applies over every ground
+field considered here. Indeed, a bundle on \(\PP^5_k\) descends to a
+finitely generated subfield of \(k\) over \(\mathbb Q\) by taking the
+coefficients defining a finite trivializing cover, the transition
+matrices, their inverses and the gluing data. This subfield embeds
+into \(\mathbb C\). Extension of scalars to either field preserves
+the Hilbert polynomial, which determines \(c\) and \(b\).
+For \(c=0\) the condition becomes \(24\mid b^2(b+1)\), excluding
+\(b=11\) as well as \(b=3\). Thus only \((8,6)\) survives in the
+table, and the two-degree list gives the overall bound \(p\le7\).
 
 \begin{mainthm}[Complete intersections and finite pullbacks]\label{thm:ci}
 Let \(F\) have rank two on \(H\), and suppose
@@ -204,8 +213,9 @@ Theorem~\ref{thm:split} together with the restriction sequence yields
 stability hypothesis, strengthening the odd-case stability entry \(6\)
 above. If \(E\) is nonstable
 then \(\reg E\ge11\) and \(\reg(E|_H)\ge9\) for every \(H\).
-The zero scheme of a section of \(E(-s)\) for maximal \(s\ge0\) has
-degree at least five and has a generically nonreduced component.
+In this nonstable case, let \(s\ge0\) be maximal with \(H^0(E(-s))\ne0\).
+The zero scheme of any nonzero section of \(E(-s)\) has degree at least
+five and has a generically nonreduced component.
 \end{mainthm}
 
 \subsection{Relation to earlier work}
@@ -239,8 +249,15 @@ contrast, the hypothesis \(\mm N=0\) on \(\PP^5\) guarantees only
 Theorems~\ref{thm:identity} and~\ref{thm:split}. For presentation and
 monad methods on projective spaces see Rao \cite{Rao84} and Decker
 \cite{D90}. Malaspina and Rao \cite{MR} use exterior powers of minimal
-monads to study isolated cohomology in higher dimensions (starting in
-dimension \(n\ge8\) for second cohomology). The issue in
+monads to prove splitting for \(n\ge8\) when the only possible
+intermediate cohomology occurs in degrees \(1,2,n-2,n-1\).
+Their Lemma~2.2 already gives exactness at the middle term of
+\eqref{eq:secondrow} on four-space. For the middle bundle \(B\) of
+the monad we combine this exactness with the length calculation
+\eqref{eq:middlelength}, the signed identification of
+\(\HH3(\extp^2 B)\) with \(\Tor_1^S(L,L)^-\), and the corner sequence
+\eqref{eq:WV} to obtain \eqref{eq:length} and \eqref{eq:torinj}.
+The issue in
 Theorem~\ref{thm:split} is the possible presence of a nonzero \(\HH2\)
 with trivial linear action on \(\PP^5\), with \(\HH1\) unrestricted.
 
@@ -272,9 +289,9 @@ degree \(b+ct+t^2\), which depends on the twist; we obtain no
 stability-free lower bound on \(b\). Finally, the Hirzebruch--Riemann--Roch
 index periods in Section~\ref{sec:prelim} give a self-contained
 algebraic verification of classical Schwarzenberger conditions
-\cite{Schw,Tho,Sch79,OSS}; topological realizability on complex
-five-space imposes Switzer's further constraint \cite{Swi} noted after
-Theorem~\ref{thm:gens}.
+\cite{Schw,Tho,Sch79,OSS}. The field-of-definition argument after
+Theorem~\ref{thm:gens} transfers Switzer's additional topological
+constraint \cite{Swi,Sch79} to algebraic bundles on \(\PP^5_k\).
 
 \subsection{Plan of proof}
 Section~\ref{sec:prelim} gives the index conditions. In
@@ -284,8 +301,8 @@ middle bundle of a monad, then for the whole monad. Equality in
 to two distinct pair-sum identities in Section~\ref{sec:ci}.
 Section~\ref{sec:formal} passes from the resulting monad to a global
 obstruction to extension. Sections~\ref{sec:short} and \ref{sec:gaps}
-use the signed Koszul complex and variation of the hyperplane to
-prove the splitting criterion. Sections~\ref{sec:stable} and
+use the signed Koszul complex on a fixed hyperplane to prove the
+splitting criterion. Sections~\ref{sec:stable} and
 \ref{sec:reg} treat stability and regularity. The unrestricted
 splitting question on \(\PP^5\), and hence the assertion for all
 \(n\ge5\), remains open.
@@ -760,8 +777,10 @@ has no intermediate cohomology. Rows one and three have only their
 central entry. The last section cokernel is \(W\), since the relations
 of \(M\) multiplied by \(\HH0 C\) present its symmetric square.
 
-No higher differential enters or leaves the center of row two.
-Total degree two vanishes, giving exactness at \(U\).
+Exactness at \(U\) in \eqref{eq:secondrow} is the case \(n=4,\ t=2\)
+of \cite[Lemma 2.2]{MR}. It also follows directly here. No higher
+differential enters or leaves the center of row two, and total
+degree two vanishes.
 The only possible higher differential out of \(V_J\) goes two columns
 right to \(W\), with no incoming differential to \(V_J\), so it
 is injective. The next possible input to the corner \(W/V_J\)
@@ -1197,6 +1216,17 @@ Surjectivity of \(f\) descends the zero composite and fiber ranks,
 giving a monad \eqref{eq:pure}. The pullback of its locally split
 sequences has the prescribed cohomology.
 
+Kempf's criterion forces a bundle \(G\) extending by one dimension
+to split if all \(\Ext^1(G,G(-j))\), \(j>0\), vanish.
+Coand\u{a} and Trautmann \cite{CT} obtain splitting when the number
+of extra dimensions exceeds \(\sum_{j>0}\dim\Ext^1(G,G(-j))\).
+Under \eqref{eq:deftest} this sum is five, so neither criterion rules
+out extension by one dimension. Here differentiation spans all five
+directions in \(H^1((\End G)(-1))\). After pullback, varying the five
+defining forms accounts for every discrepancy on successive thickenings.
+At a common zero of the lifted forms the putative extension then has
+a fiber of dimension greater than its rank.
+
 \begin{prop}\label{prop:formal}
 Let \(G\) be a bundle of any rank on \(\PP^4\) with
 \begin{equation}\label{eq:deftest}
@@ -1604,14 +1634,37 @@ are proportional. This gives the excluded two strings of length two.
 Zero action is ruled out by Lemma~\ref{lem:summand}.
 
 At \(p=3\) the action span has dimension at least two since every
-skew three-by-three matrix is singular. If it has dimension two,
-three independent letters kill \(L\), so
-\(D_T\ge\binom32\binom32=9\). Choose the two remaining matrices
-\(A_1,A_2\) and a nonzero functional \(f\) on the bottom killing
-\(\im A_2\). Applying \(f^2\) to the first-letter component and
-zero to the others annihilates \(\im d_{+-}\), since only the
-second active letter can contribute to this component. Thus
-\(D_B\ge1\), contradicting \eqref{eq:losses}.
+skew three-by-three matrix is singular and there is no common kernel.
+Suppose the span has dimension two. Write \(U=B_+\) and identify
+\(B_-=U^\vee\) by the pairing, forgetting the grading. Choose letters
+\(e_1,e_2\) acting by independent skew maps \(A_1,A_2:U\to U^\vee\)
+and a basis \(e_3,e_4,e_5\) of the kernel of the action on \(L\).
+Pairs of inactive letters give \(D_T\ge\binom32\binom32=9\).
+To bound \(D_B\), project the target of \(d_{+-}\) onto
+\[
+ P=\Sym^2_k U^\vee\otimes_k\langle e_1,e_2\rangle,\qquad \dim P=12 .
+\]
+Only the input with exterior factor \(e_1\wedge e_2\) contributes.
+Deleting an inactive letter gives zero, and retaining one gives a term
+killed by projection. Thus the projected map factors through the
+nine-dimensional space \(U\otimes_k U^\vee\), where up to a common
+normalization it is
+\[
+ u\otimes b\longmapsto
+ (A_1u\odot b)\otimes e_2-(A_2u\odot b)\otimes e_1 .
+\]
+For any basis \((u_i)\) of \(U\) the nonzero identity tensor
+\(\sum_i u_i\otimes u_i^\vee\) lies in the kernel. Indeed,
+\(\sum_i A_j u_i\odot u_i^\vee=0\) for each \(j\) by symmetrization
+of a skew matrix. The projected rank is therefore at most eight.
+The projection is surjective on the target, hence also on cokernels.
+Consequently
+\[
+ D_B=\dim\operatorname{coker}d_{+-}\ge12-8=4,\qquad
+ D_T+D_B+K_0\ge9+4=13>12 ,
+\]
+contradicting \eqref{eq:losses}.
+
 If the span has dimension three, each pair of distinct homogeneous
 top basis vectors pairs nontrivially after a linear multiplication.
 All three pair sums are \(-6-c\). Normalization forces \(c=0\)
@@ -1709,14 +1762,19 @@ of degrees \(-3,-2\). The generator window and duality show
 \[
  p=b(b+1)/12,\qquad h^1(F(-1))=b-p .
 \]
-The latter is nonnegative. The first equation with \(4\le p\le11\)
-and the residues give \((b,p)=(8,6),(11,11)\).
+The latter is nonnegative. The index conditions with \(4\le p\le11\)
+leave the two candidates \((b,p)=(8,6),(11,11)\).
 The module \(N\) is generated in degree \(-2\), with
 \(\dim N_{-2}=p\). By \eqref{eq:restr1} the kernel of
 \(x:N_{-2}\to N_{-1}\) has dimension at most \(b-p\).
 Thus \(\dim N_{-1}\ge2p-b\), giving the two lower bounds on length.
+The descent argument following Theorem~\ref{thm:gens} allows us to
+apply Switzer's condition \(24\mid b^2(b+1)\) over \(k\).
+The residues for \(b=8,11\) are \(0,12\), respectively, so only
+\((8,6)\) remains. Together with \eqref{eq:tableblocks} this gives
+\(p\le7\) over every algebraically closed field of characteristic zero.
 
-Otherwise write \(d,d+\delta\) for the degrees, of multiplicities
+In the two-degree case write \(d,d+\delta\) for the degrees, of multiplicities
 \(a,b'\) in that order. We have \(2d+\delta=-4-c,\ \delta>0\).
 If \(\delta=1\), then \(c=-1,\ d=-2\). In degrees \(-3,-2,-1\)
 the dimensions of \(L\) are \(b',2a,b'\). The generator window
@@ -1764,14 +1822,15 @@ The kernel-cokernel sequence gives
 where the equality follows by differentiation at one. When
 \(xN=\mm N\), every top block maps into a bottom block one degree
 higher, so \(h=\max_i g_i\). The upper bound becomes
-\(p(p+3)/2+\sum_i(h-g_i)\). This gives \(27,77\) for the fixed
-cases and the asserted bound for two degrees, completing
-Theorem~\ref{thm:gens}.
+\(p(p+3)/2+\sum_i(h-g_i)\). This gives \(27,77\) for the two index
+candidates before Switzer's condition and the asserted bound for
+two degrees, completing Theorem~\ref{thm:gens}.
 
 \subsection{When all linear forms annihilate the module}
 Suppose now \(\mm N=0\), still with \(E\) nonsplit.
-The fixed cases have already been excluded by \(\dim N_{-1}\ge2p-b>0\),
-since all generators there have degree \(-2\). For every \(x\)
+Both one-degree index candidates are excluded even without Switzer's
+condition since \(\dim N_{-1}\ge2p-b>0\) but all generators have
+degree \(-2\). For every \(x\)
 we have \(B_-=N\), and \eqref{eq:restr1} gives a graded surjection
 \begin{equation}\label{eq:quot}
  W\twoheadrightarrow\Sym^2_k(N(-1)).
@@ -1792,43 +1851,25 @@ For \(\delta\ge3\) the sets are disjoint, so
 \]
 Adding \(\mathcal B\) and subtracting \(p(11-p)/2\) gives
 \(0,2,15,24\) for \(p=4,5,6,7\), respectively.
-By \eqref{eq:losses} only \(p=4\) remains, with \(D_T=4\) on
-every hyperplane.
+Thus the coarse bound \eqref{eq:blocks} leaves only \(p=4\), where
+\eqref{eq:losses} forces \(D_T=4\).
 
-To see why a fixed hyperplane does not suffice, a pair of two-spaces
-can admit four independent cross entries. We show that some hyperplane
-loses a direction. Write \(V_6=\whS_1\) in this paragraph.
-For any class \(u\in\HH3E\), take a \v Cech cycle \(z_u\) and
-primitives \(b_x\), linear in \(x\in V_6\), with
-\(\partial b_x=xz_u\). These exist by duality and \(\mm N=0\),
-by first choosing primitives on a basis. On \(H_x\) the restriction
-of \(b_x\) lifts \(u\) with the shift in \eqref{eq:restr2}.
-Its product with \(y\) is the restriction of the cycle
+On the same hyperplane write \(B_+=U\oplus V\) for the two blocks
+of dimension two and identify \(B_-=U^\vee\oplus V^\vee\).
+Each action is determined by its cross block \(U\to V^\vee\), since
+the other block is its negative transpose. These matrices span a
+space of dimension at most four, whereas \(\dim S_1=5\).
+Hence some nonzero \(z\in S_1\) annihilates \(L\). Restrict \(d_{++}\) to
 \[
- yb_x-xb_y .
+ (U\wedge V)\otimes_k(z\wedge S_1),
 \]
-The class in \(N\) is independent of the primitives since all linear
-forms kill \(N\). Adding a boundary to \(z_u\) changes the primitives
-by corresponding multiples, which cancel. The ambient affine cover
-restricts to affine or empty intersections. The pairing identifying
-the quotient with the dual of \(N\) agrees with the ambient pairing
-up to a common scalar. Indeed the boundary of a lift times a restricted
-cycle is its boundary times the cycle, and the connecting map from
-\(H^4(\OO_{H_x}(-5))\) to \(H^5(\OO_X(-6))\) is an isomorphism.
-Products on lifts are unchanged by adding bottom entries.
-
-Thus the four entries of the two-by-two cross block are contractions
-at \(x\) of four alternating forms on \(V_6\). The other block is
-determined by skewness. Some nontrivial combination is singular.
-A dependence suffices, and otherwise the determinant is homogeneous
-of positive degree on the coefficient space and has a projective
-zero over \(k\), as seen on a projective line. Choose \(x\ne0\)
-in its kernel. On \(V_6/kx\) the cross action span has dimension
-at most three, so two independent letters act by zero. Their pair
-kills a nonzero within-block input of \(d_{++}\) in each of the two
-blocks. Both within-block lower bounds in \eqref{eq:blocks} were
-zero, and the cross lower bound was four. Now \(D_T\ge6\), a
-contradiction.
+of dimension \(4\cdot4=16\). The term deleting \(z\) vanishes and
+the other term retains \(z\). Since multiplication interchanges
+the blocks, the image lies in
+\[
+ \big((U\otimes_k U^\vee)\oplus(V\otimes_k V^\vee)\big)\otimes_k kz ,
+\]
+of dimension eight. Thus \(D_T\ge16-8=8>4\), a contradiction.
 
 \subsection{The gap of two}
 Here \(c=0,\ d=-3\), with dimensions \(b',a,a,b'\) of \(L\)
@@ -2132,8 +2173,11 @@ of dimension at most one. This proves
 \end{equation}
 In particular \(m=1\) is excluded by the length-four theorem,
 while \(m=0\) gives the single-twist obstruction to extension.
-We next give an independent check of the remaining five-space
-calculation retaining both formal possibilities in \eqref{eq:oddtable}.
+For an alternative argument on five-space, retain both possibilities
+in \eqref{eq:oddtable}. We use the single-twist case of
+Theorem~\ref{thm:ci} when multiplication from \(N_{-2}\) to \(N_{-1}\)
+is nonzero. The Beilinson calculation gives a direct contradiction
+for the remaining table with zero multiplication.
 
 \subsection{The Beilinson obstruction}
 Suppose \(E\) stable of class \((-1,4)\) on \(X\).
@@ -2156,6 +2200,13 @@ Its source is one-dimensional, so if the target were nonzero
 the scalar map would vanish on a projective hyperplane, impossible.
 Thus \(N_0=0\) and surjectivity gives \(N_t=0\) for \(t>0\).
 We obtain \(h^1(E)=4\) from \(P_5(0)=-4\).
+Even if the action between the two one-dimensional pieces of \(N\)
+is nonzero, its kernel in \(\whS_1\) contains a nonzero \(x\) killing
+all of \(N\), so \eqref{eq:restr2} gives \(\ell L=2\ell N=4\) on
+\(H_x\), already impossible by Theorem~\ref{thm:identity}.
+
+To see the obstruction directly from the Beilinson table, continue
+without using this length exclusion.
 The scalar multiplication \(N_{-2}\to N_{-1}\) must vanish
 identically. Otherwise it is injective for a general hyperplane,
 forcing \(m=0\) by \eqref{eq:restr1} since \(a=0\). The single-twist
@@ -2539,20 +2590,29 @@ With unused actions zero, some resulting dimensions are
  4&02,13,03,12&7&58&21&51&50
  \end{array}
 \]
-The last row illustrates why a length comparison alone can leave
-a four-dimensional top. The script enumerates the 134 lists in
-\eqref{eq:tableblocks}, tests the degree-gap inequalities, and checks
-the two moment systems and alternating column equations. Among
-nondecreasing equation degrees in \([1,9]\) it finds 163 matches
-of the strict sums with a gap and 15 satisfying both lists, nine
-constant and six nonconstant. The symbolic argument treats all degrees.
+For the pencil \(01,02\) the script also constructs the projected
+\(12\times9\) matrix of Section~\ref{sec:short}, checks that it kills
+the identity tensor and finds rank eight. It checks the same properties
+for all 312 unordered linearly independent pairs of skew matrices
+of size three with entries in \(\{-1,0,1\}\).
+The last row passes the ungraded length comparison but gives
+\(D_T=60-51=9\), consistent with the fixed-hyperplane bound \(D_T\ge8\)
+in Section~\ref{sec:gaps}.
+
+The script enumerates the 134 lists in \eqref{eq:tableblocks}, tests
+the degree-gap inequalities, and checks the two moment systems and
+alternating column equations. For nondecreasing equation degrees in
+\([1,9]\), 163 degree-list and gap pairs, including 81 with gap zero
+and 82 with positive gap, satisfy the strict identity. Of these, 15
+satisfy both identities, nine constant and six nonconstant.
+The symbolic argument treats all degrees.
 
 Further checks include the cyclic monad matrices, quadratic pullback
 presentations with and without a mixed term, pullback Hilbert series
 through \(d=24\), the spectrum and Beilinson tables, and both
 regularity tests. The larger lists of reflected multisets with
 gapless support through \(b=24\) are numerical candidates only.
-Each of 166 named negative controls changes a single datum and
+Each of 167 named negative controls changes a single datum and
 requires its corresponding diagnostic. The finite checks concern
 the stated arithmetic and matrices. The sheaf arguments, deformation
 criterion and unbounded assertions are proved in the text.
@@ -2583,6 +2643,11 @@ M.-C. Chang,
 \href{https://doi.org/10.1515/crll.1989.401.101}{Classification of Buchsbaum subvarieties of codimension 2 in projective space},
 \emph{J. Reine Angew. Math.} \textbf{401} (1989), 101--112.
 
+\bibitem{CT}
+I. Coand\u{a} and G. Trautmann,
+\href{https://doi.org/10.1080/00927870600650655}{The splitting criterion of Kempf and the Babylonian tower theorem},
+\emph{Comm. Algebra} \textbf{34} (2006), no. 7, 2485--2488.
+
 \bibitem{D84}
 W. Decker,
 [The Horrocks--Mumford bundle and the moduli scheme for stable
@@ -2610,7 +2675,7 @@ W. Decker and F.-O. Schreyer,
 
 \bibitem{EF02}
 P. Ellia and D. Franco,
-On codimension two subvarieties of \(\PP^4\) and \(\PP^5\),
+\href{https://doi.org/10.1090/S1056-3911-02-00320-X}{On codimension two subvarieties of \(\PP^5\) and \(\PP^6\)},
 \emph{J. Algebraic Geom.} \textbf{11} (2002), no. 3, 513--533.
 
 \bibitem{EFG08}
@@ -2713,10 +2778,9 @@ Holomorphic vector bundles on \(\PP_n\),
 Lecture Notes in Math. \textbf{770}, Springer, Berlin, 1980, 80--102.
 
 \bibitem{Schw}
-R. L. E. Schwarzenberger,
-The Riemann--Roch theorem for arbitrary varieties, Appendix I to
+R. L. E. Schwarzenberger, Appendix I, \S~22.4, in
 F. Hirzebruch, \emph{Topological Methods in Algebraic Geometry},
-3rd ed., Springer, Berlin, 1966, 159--167.
+3rd ed., Springer, Berlin, 1966.
 
 \bibitem{Swi}
 R. M. Switzer,

@@ -216,7 +216,12 @@ def distribution_checks(f):
     f["survivors"] = tuple(survivors)
     f["cutoffs"] = tuple(rejected)
     f["gaps"] = tuple(comb(p+1, 2)+b-slack(p) for p, k, parts, b in survivors)
-    f["variation"] = comb(5-3, 2)*2 + f["gaps"][0]
+    # For the remaining pair an inactive z restricts the image to two endomorphism blocks.
+    p, _, ((u, v),), _ = survivors[0]
+    require(u*v < 5, "no inactive letter forced on the fixed hyperplane")
+    source, target = u*v*(5-1), u*u+v*v
+    cap = slack(p)-comb(p+1, 2)
+    f["fixed_hyperplane"] = (source, target, source-target, cap)
     central = []
     lifted = []
     adjacent = []
@@ -236,6 +241,11 @@ def distribution_checks(f):
                     adjacent.append((p, a, b, int(p-a-y)))
     f["central"] = tuple(central)
     f["lifted"] = tuple(lifted)
+    # Retain both index candidates above, then impose Switzer's condition at c = 0.
+    require(tuple((b, p) for b, p, a in lifted if b*b*(b+1) % 24 == 0) == ((8, 6),),
+            "single-degree candidates after Switzer divisibility")
+    require(tuple(b*b*(b+1) % 24 for b in (3, 8, 11)) == (12, 0, 12),
+            "even first Chern class divisibility residues")
     f["boundintervals"] = tuple((p+a, sum(2+i for i in range(p)))
                                   for b, p, a in lifted)
     for p in range(4, 12):
@@ -398,15 +408,55 @@ def tor_sample(p, edges):
     return q, v, r1, rtt, rtb
 
 
+def projected_pencil_rank(first, second):
+    # Coefficients of the actions 01, 02, 12, with images in columns.
+    def skew(a, b, c):
+        return ((0, -a, -b), (a, 0, -c), (b, c, 0))
+
+    basis = tuple(product(range(3), repeat=2))
+    identity = tuple(int(u == b) for u, b in basis)
+    matrix = []
+    # The e_1 and e_2 blocks are the upper triangles of the symmetrizations
+    # of -A_2 X and A_1 X. Each column takes X to be one matrix unit.
+    for sign, action in ((-1, skew(*second)), (1, skew(*first))):
+        for i, j in combinations_with_replacement(range(3), 2):
+            matrix.append([sign*(action[i][u]*(j == b) + action[j][u]*(i == b))
+                           for u, b in basis])
+    require(len(matrix) == 12 and all(len(row) == 9 for row in matrix),
+            "projected pencil matrix dimensions")
+    require(all(sum(a*t for a, t in zip(row, identity)) == 0 for row in matrix),
+            "identity tensor outside the projected pencil kernel")
+    rank = integer_rank({i: a for i, a in enumerate(col) if a} for col in zip(*matrix))
+    require(rank <= 8, "projected pencil rank exceeds eight")
+    return rank
+
+
+def pencil_checks(f):
+    coordinate = projected_pencil_rank((1, 0, 0), (0, 1, 0))
+    dt = comb(3, 2)*comb(5-2, 2)
+    db = 2*comb(4, 2)-coordinate
+    require(dt == 30-f["pencil"][3] == 9 and db == 30-f["pencil"][4] == 4,
+            "coordinate pencil losses versus full differentials")
+    require(dt+db == 13 > slack(3) == 12, "length-six pencil contradiction")
+    ranks = []
+    for a, b in combinations(product((-1, 0, 1), repeat=3), 2):
+        if any(a[i]*b[j] != a[j]*b[i] for i, j in combinations(range(3), 2)):
+            ranks.append(projected_pencil_rank(a, b))
+    f["pencil_projection"] = (coordinate, len(ranks), min(ranks), max(ranks))
+
+
 def tor_sweep(f):
     f["onepair"] = tor_sample(1, [])
     f["twopairs"] = tor_sample(2, [])
     f["chain"] = tor_sample(2, [[(0, 1)]])
     f["pencil"] = tor_sample(3, [[(0, 1)], [(0, 2)]])
+    pencil_checks(f)
     f["fullthree"] = tor_sample(3, [[(0, 1)], [(0, 2)], [(1, 2)]])
     f["star"] = tor_sample(4, [[(0, 1)], [(0, 2)], [(0, 3)]])
     f["hyper"] = tor_sample(4, [[(0, 2)], [(1, 3)], [(0, 3), (1, 2)]])
     f["four"] = tor_sample(4, [[(0, 2)], [(1, 3)], [(0, 3)], [(1, 2)]])
+    require(10*comb(4, 2)-f["four"][3] >= f["fixed_hyperplane"][2] > f["fixed_hyperplane"][3],
+            "full cross action versus fixed-hyperplane bound")
     histogram = {}
     for n in range(2, 5):
         allowed = bad = 0
@@ -578,8 +628,8 @@ def certificate(f):
         raise RuntimeError("least excluded rank deficits")
     if f["gaps"] != (0, 2, 15, 24):
         raise RuntimeError("separated quotient comparisons")
-    if f["variation"] != 2:
-        raise RuntimeError("singular hyperplane gain")
+    if f["fixed_hyperplane"] != (16, 8, 8, 4):
+        raise RuntimeError("fixed hyperplane inactive-letter bound")
     if f["central"] != ((3, 1),):
         raise RuntimeError("central Euler constraint")
     if f["lifted"] != ((8, 6, 4), (11, 11, 11)):
@@ -632,6 +682,8 @@ def certificate(f):
         raise RuntimeError("one-direction chain Tor")
     if f["pencil"] != (4, 47, 11, 21, 26):
         raise RuntimeError("three-dimensional skew pencil Tor")
+    if f["pencil_projection"] != (8, 312, 8, 8):
+        raise RuntimeError("projected skew pencil ranks and coverage")
     if f["fullthree"] != (4, 37, 11, 27, 30):
         raise RuntimeError("full three-dimensional skew action")
     if f["star"] != (7, 77, 21, 42, 40):
@@ -693,7 +745,7 @@ def exterior_cases(f):
         ("reinstate-balanced8", "survivors", SURVIVORS+((8, 0, ((4, 4),), 16),), "noncentral degree survivors"),
         ("allow-equality8", "cutoffs", (15, 40, 18, 16, 12, 21, 25, 32), "least excluded rank deficits"),
         ("quotient-swap-wedge", "gaps", tuple(v-p for p, v in enumerate(f["gaps"], 4)), "separated quotient comparisons"),
-        ("omit-hyperplane-rank-drop", "variation", 0, "singular hyperplane gain"),
+        ("omit-inactive-letter", "fixed_hyperplane", (16, 12, 4, 4), "fixed hyperplane inactive-letter bound"),
         ("radical-drop-length", "lifted", ((8, 6, 2), (11, 11, 0)), "single-degree generator bounds"),
         ("forget-socle-shift", "boundintervals", ((10, 21), (22, 66)), "central length intervals"),
         ("adjacent-small-equality", "smallerblock", (8, 8), "two by two adjacent contradiction"),
@@ -719,6 +771,8 @@ def exterior_cases(f):
         ("residue-omit-cross-products", "twopairs", (2, 30, 0, 0, 0), "two residue pairs Tor"),
         ("chain-kill-action", "chain", f["twopairs"], "one-direction chain Tor"),
         ("pencil-miss-cokernel", "pencil", (4, 46, 11, 21, 27), "three-dimensional skew pencil Tor"),
+        ("pencil-ignore-identity-kernel", "pencil_projection", (9,)+f["pencil_projection"][1:],
+         "projected skew pencil ranks and coverage"),
         ("full-three-replace-pencil", "fullthree", f["pencil"], "full three-dimensional skew action"),
         ("star-replace-triangle", "star", f["fullthree"], "star action Tor"),
         ("hyperplane-replace-full", "hyper", f["four"], "symmetric cross-block Tor"),
@@ -1354,7 +1408,7 @@ def centered_moments():
 def degree_lists():
     # Center g_1 at 0, try every possible generator gap for each degree multiset.
     found = []
-    first = 0
+    first = zero_gap = 0
     for ds in combinations_with_replacement(range(1,10),5):
         strict = tuple(sorted(sum(p) for p in combinations(ds,2)))
         for gap in range(strict[-1]-strict[0]+1):
@@ -1372,6 +1426,7 @@ def degree_lists():
             if len(us) != 5:
                 continue
             first += 1
+            zero_gap += int(gap == 0)
             require(tuple(sorted(u-g for u in us for g in (0,gap))) == strict, "strict pair sums")
             other = tuple(sorted(a+b for a,b in combinations_with_replacement(us,2)))
             expected = tuple(sorted(g+sum(ds)-d for g in (0,gap,2*gap) for d in ds))
@@ -1384,6 +1439,7 @@ def degree_lists():
                 predicted.append((tuple(a+i*step for i in range(5)),2*step,
                                   tuple(2*a+(3+i)*step for i in range(5))))
     require(sorted(found) == sorted(predicted), "unpredicted degree progression")
+    require((zero_gap, first-zero_gap) == (81, 82), "strict pair sums by generator gap")
     record('degree_scan',(first,len(found),sum(g == 0 for d,g,u in found)),(9,9,9))
 
 
@@ -1754,11 +1810,11 @@ def main():
     names, messages = set(), set()
     for name, field, wrong, message in exterior_cases(facts):
         check_mutation(facts, certificate, field, wrong, name, names, messages, message)
-    require(len(names) == 70, "exterior control count")
+    require(len(names) == 71, "exterior control count")
     require(len(answers) == len(alternatives) == 96, "geometric control count")
     for field, wrong in alternatives.items():
         check_mutation(answers, certify, field, wrong, field, names, messages)
-    require(len(names) == len(messages) == 166, "combined control count")
+    require(len(names) == len(messages) == 167, "combined control count")
     print("PASS")
 
 
